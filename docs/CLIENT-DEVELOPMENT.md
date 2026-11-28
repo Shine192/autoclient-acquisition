@@ -66,4 +66,4 @@ AI research. Local sending remains draft-only while GitHub owns delivery.
 
 ## Writing strategy
 
-Manual and automatic AI drafts share the [honest outreach strategy](OUTREACH-COPY-STRATEGY.md). Review factual relevance, contribution, selected price, portfolio and one interest question. No extra review step is added. The one follow-up adds practical paid-test scope; automatic replies remain disabled.
+Manual and automatic AI drafts share the [honest outreach strategy](OUTREACH-COPY-STRATEGY.md). Review factual relevance, contribution, selected price, portfolio and one low-pressure reply invitation. No extra review step is added. The one follow-up adds practical paid-test scope; automatic replies remain disabled.

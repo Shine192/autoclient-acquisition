@@ -26,8 +26,8 @@ prove a fix. Old task imports are processed once and in time order, so a past
 failure cannot reopen after a successful retry. Local and hosted histories each
 retain up to 200 recent incidents, prioritizing unresolved issues.
 
-History begins with this release. Current visible Notion failures and recent
-local tasks can be imported; missing historical events cannot be reconstructed.
+History begins with the v0.18 release (November 27, 2026). Current visible Notion
+failures and recent local tasks can be imported; missing historical events cannot be reconstructed.
 Waiting for company-local sending hours, spacing, or the daily ceiling is normal
 waiting, not a bug. Replies and opt-outs stopping follow-ups are expected controls.
 

@@ -1,3 +1,7 @@
+> Historical release note. Commands, rollout status and test counts below apply
+> to that release only. Use [current status](../PROJECT_STATUS.md),
+> [current workflow](CLIENT-DEVELOPMENT.md) and [current checks](../VALIDATION.md).
+
 # Visual direction and interaction notes
 
 ## Mobbin research

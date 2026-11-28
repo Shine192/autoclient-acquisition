@@ -20,7 +20,7 @@ and mobile layouts. Scope and timing are agreed before starting. Klaviyo buildin
 is separately quoted. Do not promise availability or unverified performance.
 
 Introduce the website with “You can review my recent work and learn more about
-my services here: [View my portfolio](the selected portfolio URL).”
+my services here: [View my portfolio](https://shine-email-studio.htooaungshine789.chatgpt.site).”
 Close with “If this fits your needs, feel free to reply and we can discuss a
 small paid test email, with no commitment to ongoing work.” Use this as the
 single invitation in both the main email and follow-up. Selected quotes remain separate

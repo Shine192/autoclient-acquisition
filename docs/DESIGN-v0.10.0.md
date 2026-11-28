@@ -1,3 +1,7 @@
+> Historical release note. Commands, rollout status and test counts below apply
+> to that release only. Use [current status](../PROJECT_STATUS.md),
+> [current workflow](CLIENT-DEVELOPMENT.md) and [current checks](../VALIDATION.md).
+
 # UI and product design — v0.10.0
 
 Research references: Base https://mobbin.com/screens/ac189337-ac0e-4981-9551-9d67b6931364 and profile https://mobbin.com/screens/a2412de7-c6d5-45b0-b495-f934f2b45a5c. Adapted restrained navigation, white space, quiet dividers and blue actions to this existing product. No Mobbin images redistributed.
