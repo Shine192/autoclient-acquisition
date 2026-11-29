@@ -50,6 +50,65 @@ class AutomaticTests(unittest.TestCase):
         self.assertNotIn('tools',api.call_args.kwargs['payload'])
         self.assertFalse(self.store.db.execute("SELECT 1 FROM sqlite_master WHERE name='outbox'").fetchone())
 
+    def gemini_response(self,finish='STOP'):
+        return {'candidates':[{'finishReason':finish,'content':{'parts':[{'text':'{"leads": []}'}]}}],
+                'usageMetadata':{'promptTokenCount':120,'candidatesTokenCount':20,'thoughtsTokenCount':30,'totalTokenCount':170}}
+
+    def test_gemini_uses_fixed_model_header_key_and_counts_reasoning(self):
+        with patch.dict(os.environ,{'GEMINI_API_KEY':'private-fixture'}), patch.object(auto,'api_json',return_value=self.gemini_response()) as api:
+            self.assertEqual(auto.generate(self.store,self.session['id'],'JSON please','gemini'),{'leads':[]})
+        self.assertTrue(api.call_args.args[0].endswith('/gemini-3.5-flash-lite:generateContent'))
+        self.assertNotIn('private-fixture',api.call_args.args[0])
+        self.assertEqual(api.call_args.kwargs['headers'],{'x-goog-api-key':'private-fixture'})
+        self.assertEqual(api.call_args.kwargs['payload']['generationConfig']['responseMimeType'],'application/json')
+        self.assertNotIn('tools',api.call_args.kwargs['payload'])
+        self.assertEqual(auto.usage(self.store)['output_tokens'],50)
+        self.assertGreater(auto.usage(self.store)['reserved_usd'],0)
+
+    def test_gemini_failure_retains_reservation_without_openai_fallback(self):
+        with patch.dict(os.environ,{'GEMINI_API_KEY':'private-fixture'}), patch.object(auto,'api_json',side_effect=ValueError('HTTP 429 secret')) as api:
+            with self.assertRaisesRegex(auto.Stopped,'429') as failure:auto.generate(self.store,self.session['id'],'JSON please','gemini')
+        self.assertNotIn('secret',str(failure.exception));self.assertEqual(api.call_count,1)
+        self.assertEqual(self.store.db.execute('SELECT kind,status FROM automatic_usage').fetchone(),('gemini','reserved'))
+
+    def test_gemini_truncation_and_missing_usage_fail_closed(self):
+        with patch.dict(os.environ,{'GEMINI_API_KEY':'private-fixture'}):
+            with patch.object(auto,'api_json',return_value=self.gemini_response('MAX_TOKENS')):
+                with self.assertRaisesRegex(ValueError,'incomplete'):auto.generate(self.store,self.session['id'],'JSON please','gemini')
+            response=self.gemini_response();response.pop('usageMetadata')
+            with patch.object(auto,'api_json',return_value=response):
+                with self.assertRaisesRegex(auto.Stopped,'Unexpected API usage'):auto.generate(self.store,self.session['id'],'JSON please','gemini')
+            with patch.object(auto,'api_json') as api:
+                with self.assertRaises(auto.Stopped):auto.generate(self.store,self.session['id'],'JSON please','gemini')
+                api.assert_not_called()
+
+    def test_manual_session_and_missing_gemini_key_never_start_research(self):
+        for provider,reason in (('manual','copied prompt'),('gemini','GEMINI_API_KEY')):
+            self.session['spec']['ai_provider']=provider
+            with patch.object(auto,'search') as search, self.assertRaisesRegex(ValueError,reason):
+                auto.run(self.store,self.session,self.prefs,self.profile,self.exclusions)
+            search.assert_not_called()
+
+    def test_gemini_private_setup_and_session_selection(self):
+        save_keys(self.store.root,{'GEMINI_API_KEY':'private-fixture'})
+        self.assertEqual((self.store.root/'.env').stat().st_mode & 0o777,0o600)
+        spec=dict(self.fixture.spec,ai_provider='gemini')
+        session=create_session(self.store,spec,self.prefs,self.profile,self.exclusions)
+        self.assertEqual(session['spec']['ai_provider'],'gemini')
+        with self.assertRaisesRegex(ValueError,'Choose OpenAI'):
+            create_session(self.store,dict(spec,ai_provider='unknown'),self.prefs,self.profile,self.exclusions)
+
+    def test_gemini_pipeline_uses_saved_provider_without_openai_key(self):
+        self.session['spec']['ai_provider']='gemini'
+        response=self.gemini_response()
+        response['candidates'][0]['content']['parts'][0]['text']=json.dumps({'leads':[self.raw]})
+        with patch.dict(os.environ,{'GEMINI_API_KEY':'fixture','FIRECRAWL_API_KEY':'fixture'},clear=True), patch.object(auto,'search',return_value=[{'url':self.raw['url']}]), patch.object(auto,'research',return_value=self.fixture.text), patch.object(auto,'api_json',return_value=response) as api:
+            result=auto.run(self.store,self.session,self.prefs,self.profile,self.exclusions)
+        self.assertEqual(result['drafts'],1)
+        self.assertEqual(api.call_count,1)
+        self.assertIn('generativelanguage.googleapis.com',api.call_args.args[0])
+        self.assertFalse(self.store.leads()[0].get('approved'))
+
     def test_same_session_cannot_restart_or_pay_again(self):
         self.pipeline()
         with patch.object(auto,'search') as search, self.assertRaisesRegex(ValueError,'already started'):

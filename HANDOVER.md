@@ -40,7 +40,7 @@ matching visible draft/quote before approval.
 | Notion | Existing Outreach Management System; database `30d35189-9d8d-819b-aac0-ce09ca716b32`, data source `30d35189-9d8d-810b-ab15-000b34956275` |
 | GitHub | `Shine192/autoclient-acquisition`; encrypted `shine-delivery-state` branch, `ledger.enc`; credentials remain Actions secrets |
 | Gmail | OAuth transport; app-password transport also exists; inspect authorized deployment settings before assuming which is active |
-| Research APIs | OpenAI/Firecrawl credentials local to installation; chat subscription access does not supply API credit |
+| Research APIs | OpenAI or Gemini plus Firecrawl credentials local to installation; chat subscription access does not supply API credit |
 | External scheduler | Receiver in `external-delivery.yml`; provider/credential and current schedule must be verified privately |
 
 Existing Mac launcher `Run-Shine.command` uses its app-local `.venv` and starts
@@ -95,3 +95,32 @@ For the limited IR Solutions HR work-enquiry exception and Prism's historical
 quote, read [WORK-ENQUIRIES.md](docs/WORK-ENQUIRIES.md) and `approval_checks.py`.
 Do not generalize those exceptions to other HR inboxes or send them as sales pitches.
 Cloudflare/D1 migration remains deferred. See [decision history](docs/HISTORY.md).
+
+## Local UI continuation
+
+Unreleased v0.20 changes and design decisions are in
+[Dashboard](docs/DASHBOARD.md). The visual refresh serves the licensed font as a private binary asset; existing
+authorization and CSP remain. Research backend changes are described below. Keep mobile
+navigation/filter state separate from the approval/sender state. Private QA profiles
+and bootstrap URLs are ignored, not reusable handover credentials. Check current
+validation before installing or publishing this source.
+
+### November 29 research and qualification decisions
+
+The owner requested minimum fit **49 inclusive**. Source `config/sending.json`
+uses 49; ClientWorkflow now reads the configured value instead of hardcoding 75.
+This does not repair source/contact/targeting gaps or prove buying intent. The
+installed and encrypted hosted policies were not edited. Before activation,
+change only that field in each intended private policy, review policy summaries
+and approval fingerprints, and adjust any saved Notion view filtering at 75.
+Never copy the synthetic config over production, carry a stale policy approval,
+reset the ledger, or treat this as permission to rewrite exact email approvals.
+Use existing sending-plan/policy approval procedures in [Operations](docs/OPERATIONS.md).
+
+Provider choice is frozen in discovery `spec.ai_provider`: openai (legacy default),
+gemini or manual. `automatic.py` handles bounded research generation; Gemini uses
+`gemini-3.5-flash-lite`, JSON generateContent and reasoning-aware usage. Setup adds
+GEMINI_API_KEY privately; no keys or live requests were used during checks.
+[Automatic research](docs/AUTOMATIC-RESEARCH.md) owns billing/setup details;
+[Outreach strategy](docs/OUTREACH-COPY-STRATEGY.md) owns researched subject guidance.
+Existing approved/sent drafts are not rewritten. UI shows subject counts/hints.

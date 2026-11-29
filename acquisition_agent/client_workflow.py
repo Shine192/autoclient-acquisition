@@ -77,7 +77,7 @@ def source_fingerprint(p,body,stage):
     return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 
 
-def record(page):
+def record(page, minimum_fit_score=49):
     p=page['properties'];key=text(p,'Deduplication Key')
     # Older records can contain human notes. Keep them visible without treating
     # unstructured text as verified evidence or rewriting the owner's notes.
@@ -105,7 +105,7 @@ def record(page):
         'quote':selected(p,'Design Quote'),'segment':selected(p,'Agency Segment'),
         'enrolled':bool(p.get('Agency Experiment',{}).get('checkbox')),'joined':date(p,'Experiment Joined'),
         'qualified':bool(company_type=='Agency' and kind=='Cold Outreach' and region in EXPERIMENT['regions'] and
-                         service_fit and score>=75 and selected(p,'Research Check')=='Ready for review' and
+                         service_fit and score>=minimum_fit_score and selected(p,'Research Check')=='Ready for review' and
                          p.get('Contact Source URL',{}).get('url') and p.get('EMAIL',{}).get('email') and not stopped(p)),
         'kind':kind,'company_type':company_type,'score':score,'service_fit_verified':service_fit,'agency_fit':text(p,'Agency Fit'),
         'business_signal':text(p,'Business Signal'),'outcome':selected(p,'Client Outcome') or 'Not started',
@@ -167,7 +167,7 @@ class ClientWorkflow:
         pages=list(self.notion.query(self.source));rows=[]
         for page in pages:
             if page.get('archived') or page.get('in_trash') or not text(page['properties'],'Deduplication Key'):continue
-            rows.append(record(page))
+            rows.append(record(page,self.sending.get('minimum_fit_score',49)))
         if len({r['id'] for r in rows})!=len(rows):raise ValueError('Duplicate opportunity IDs; repair them before using the workflow')
         with self.store.db:
             self.store.db.execute('DELETE FROM client_workflow_cache')
@@ -179,7 +179,7 @@ class ClientWorkflow:
         if action=='refresh':return self.refresh()
         page_id=payload.get('page_id','')
         if not isinstance(page_id,str) or len(page_id)>50:raise ValueError('Choose an existing Notion record')
-        page=self.notion.request('pages/'+page_id,'GET');p=page['properties'];r=record(page)
+        page=self.notion.request('pages/'+page_id,'GET');p=page['properties'];r=record(page,self.sending.get('minimum_fit_score',49))
         if page.get('archived') or page.get('in_trash') or not r['id']:raise ValueError('Record unavailable')
         # A URL supplied to the local app cannot write another Notion database.
         members={x['id'] for x in self.notion.query(self.source)}

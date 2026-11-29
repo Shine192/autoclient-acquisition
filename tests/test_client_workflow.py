@@ -129,8 +129,21 @@ class WorkflowTests(unittest.TestCase):
     def test_enrollment_requires_evidence_and_is_idempotent(self):
         result=self.action('enroll');self.assertEqual(result['summary']['qualified_enrolled'],1)
         result=self.action('enroll');self.assertEqual(result['summary']['qualified_enrolled'],1)
-        self.n.page['properties']['Match Score']={'number':65}
+        self.n.page['properties']['Match Score']={'number':48}
         with self.assertRaisesRegex(ValueError,'Complete agency'):self.action('enroll')
+
+    def test_configured_minimum_is_inclusive_and_keeps_contact_gate(self):
+        p=self.n.page['properties']
+        for score,expected in ((48,False),(49,True),(60,True)):
+            p['Match Score']={'number':score}
+            self.assertEqual(record(self.n.page,49)['qualified'],expected)
+        self.assertFalse(record(self.n.page,75)['qualified'])
+        self.w.sending['minimum_fit_score']=75
+        self.assertFalse(self.w.refresh()['rows'][0]['qualified'])
+        self.w.sending['minimum_fit_score']=49
+        self.assertTrue(self.w.refresh()['rows'][0]['qualified'])
+        p['Contact Source URL']={'url':None}
+        self.assertFalse(self.w.refresh()['rows'][0]['qualified'])
 
     def test_enrollment_requires_email_and_ecommerce_service_fit_not_only_agency_type(self):
         p=self.n.page['properties']

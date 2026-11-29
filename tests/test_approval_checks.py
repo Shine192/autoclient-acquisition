@@ -84,6 +84,18 @@ class ApprovalChecksTests(unittest.TestCase):
         for body in ['USD 20–30 per email', 'USD 20-30/email','Quote after reviewing scope']:
             self.assertEqual(pricing_issue({'draft':{'body':body}},{'design_rate_usd':[20,30]}),'')
 
+    def test_lower_minimum_only_removes_the_score_blocker(self):
+        lead={'email':'hello@example.com','url':'https://example.com','kind':'Cold Outreach','country':'UAE','draft':{'body':'Quote after scope review'}}
+        config={'mode':'automatic','minimum_fit_score':49,'allowed_kinds':['Cold Outreach'],'require_row_approval':True,'allow_unknown_cold_budget':True}
+        prefs={'design_rate_usd':[25,30],'countries':['UAE']}
+        store=Mock();store.paused.return_value=False;store.db.execute.return_value=[]
+        with patch('acquisition_agent.delivery.delivery_zone'), patch('acquisition_agent.delivery.check_draft'), patch('acquisition_agent.delivery.suppressed',return_value=False):
+            for score in (48,49,60):
+                with patch('acquisition_agent.delivery.assess',return_value={'score':score,'status':'Needs Review'}):
+                    issues=blockers(store,lead,config,{},prefs,{'confirmed':True})
+                self.assertEqual(any('Below qualification threshold' in issue for issue in issues),score<49)
+                self.assertIn('Recipient does not match published evidence',issues)
+
     def test_mismatch_does_not_rewrite_message(self):
         lead={'draft':{'body':'My Figma design rate is $30-$35 per email.'}}
         self.assertTrue(pricing_issue(lead,{'design_rate_usd':[20,30]}))

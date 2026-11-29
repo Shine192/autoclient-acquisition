@@ -4,6 +4,9 @@ Research suitable clients, prepare evidence-backed email drafts, review them in
 Notion, and deliver approved sequences through a guarded GitHub sender.
 This is a single-user tool for Shine's Figma email-design and Klaviyo services.
 
+Local UI source is v0.20.0 (unreleased); the existing installed app is separate.
+See [dashboard changes](docs/DASHBOARD.md) before installation.
+
 Start with [project status](PROJECT_STATUS.md), [handover](HANDOVER.md), and
 [development rules](AGENTS.md). The normal user flow is in
 [Client development](docs/CLIENT-DEVELOPMENT.md).
@@ -62,7 +65,7 @@ CLI contracts can also be inspected without credentials or dispatch:
 
 `main.py run` can send mail with production credentials; it is not a smoke test.
 Manual ChatGPT/Claude JSON drafting needs no model API subscription. Automatic
-research uses separate OpenAI and Firecrawl API credentials and bounded spend;
+research offers OpenAI or Gemini API with Firecrawl search and bounded usage;
 see [automatic research](docs/AUTOMATIC-RESEARCH.md).
 
 ## Workflow and safeguards
@@ -71,6 +74,8 @@ Review the recipient, sources, quote, main email and one follow-up in Notion.
 Actual **STATUS = Approve** authorizes that exact pair. The hosted sender checks
 eligibility and delivers Monday–Friday, company-local 08:00–11:00, with a global
 50-attempt Bangkok-day ceiling and at least 180 seconds between attempts.
+The local sample minimum qualification is now **49/100 inclusive**. Private Mac
+and hosted policies remain unchanged until deliberately migrated and reviewed.
 One no-reply follow-up is due after two company-local business days. Any reply
 stops it; replies are drafted for human review. Approval cannot bypass missing
 contact/source evidence, qualification, suppression or uncertain delivery.

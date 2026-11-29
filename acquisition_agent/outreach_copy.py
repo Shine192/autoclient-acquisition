@@ -18,7 +18,12 @@ STRATEGY=(
     'Relevant portfolio work is proof of design contribution, not proof of revenue or conversion lift. Do not name clients, quote testimonials or reuse metrics unless the supplied profile verifies both the contribution and permission to share. '
     'Offer one small paid Figma test from client-supplied copy/assets, with scope and timing agreed before starting. Klaviyo is separately quoted. '
     'Use a clear subject such as Freelance email design support; never fake Re:/Fwd:, urgency, familiarity or an earlier conversation. '
-    'Prefer a specific 3–6 word subject; avoid ambiguous hooks such as Quick question or Got something for you. '
+    'Prefer a specific 3–6 word subject, usually under 50 characters and at most 60 where practical. This is guidance, not a performance guarantee. '
+    'Front-load the actual service or relevant project; match the body and the verified reason for contacting this company. '
+    'For example: Figma support for client emails, or Freelance email design support. Mention Klaviyo only when relevant to sourced needs and the offered work. '
+    'For posted jobs use the exact requested subject format instead. Avoid generic Quick question, clickbait, all caps, emojis, excessive punctuation, unverified results and invented familiarity. '
+    'Do not add fake Re:/Fwd: to a new email; a real follow-up stays in the existing thread. '
+    'Test one subject approach at a time across comparable new prospects; judge positive human replies and paid tests, not opens. Never contact the same company twice to test a subject. '
     'End with ONE low-pressure invitation: '+PAID_TEST+' Do not add another question or ask for a calendar booking in the first touch. '
     'Use the selected quote; company size chooses an offered range, not a claim about client budget. '
     'Introduce the portfolio with: '+PORTFOLIO_INTRO+'[View my portfolio](the exact selected portfolio URL). '
@@ -68,4 +73,4 @@ def refreshed_intro(lead,profile):
           +PORTFOLIO_INTRO+'[View my portfolio]('+OUTREACH_PORTFOLIO+')\n\n'
           'My Figma design quote is USD '+str(low)+'–'+str(high)+' per email, depending on scope. Klaviyo implementation is quoted separately.\n\n'
           +PAID_TEST+'\n\n'+profile.get('email_signature','Thank you,\nShine'))
-    return dict(lead['draft'],subject='Freelance email design support',body=body)
+    return dict(lead['draft'],subject='Figma support for client emails' if agency else 'Freelance email design support',body=body)

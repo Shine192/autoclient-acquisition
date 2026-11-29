@@ -108,7 +108,7 @@ class Panel:
             readiness=report(store,sending,profile,prefs,exclusions)
             return {'notion_database_url':('https://www.notion.so/30d351899d8d819baac0ce09ca716b32?v=3ff351899d8d819a9141000c112e565b' if prefs.get('notion_leads_source_id')=='30d35189-9d8d-810b-ab15-000b34956275' else None), 'worker_running':scheduled_worker_running(self.state),'readiness':readiness,'version':__version__, 'paused':store.paused(), 'csrf':self.csrf,
                     'target_sessions':targeting.sessions(store)[:5], 'automatic':__import__(__package__+'.automatic',fromlist=['usage']).usage(store), 'industries':targeting.INDUSTRIES,
-                    'setup':{'gmail_token_present':(self.state/'credentials/gmail-token.json').exists(), 'notion_key_present':bool(os.getenv('NOTION_TOKEN')), 'openai_key_present':bool(os.getenv('OPENAI_API_KEY')), 'search_key_present':bool(os.getenv('FIRECRAWL_API_KEY')), 'ai_key_present':bool(os.getenv('OPENAI_API_KEY') or (os.getenv('AI_MODEL') and os.getenv('ANTHROPIC_API_KEY')))},
+                    'setup':{'gmail_token_present':(self.state/'credentials/gmail-token.json').exists(), 'notion_key_present':bool(os.getenv('NOTION_TOKEN')), 'openai_key_present':bool(os.getenv('OPENAI_API_KEY')), 'gemini_key_present':bool(os.getenv('GEMINI_API_KEY')), 'search_key_present':bool(os.getenv('FIRECRAWL_API_KEY')), 'ai_key_present':bool(os.getenv('OPENAI_API_KEY') or os.getenv('GEMINI_API_KEY') or (os.getenv('AI_MODEL') and os.getenv('ANTHROPIC_API_KEY')))},
                     'profile':{k:profile.get(k) for k in ('preferred_name','sender_email','portfolio_url','location','availability','email_signature')},
                     'preferences':{k:prefs.get(k) for k in ('title_keywords','required_skills_any','countries','weekly_capacity_hours','max_post_age_days','design_rate_usd')},
                     'sending':{k:sending.get(k) for k in ('mode','daily_limit','minimum_fit_score','timezone','send_hours','follow_ups_enabled','schedule_basis','send_weekdays','minimum_interval_seconds','campaign_required')},
@@ -324,7 +324,7 @@ def make_server(panel, port=0):
         def log_message(self,*args):
             pass  # Bootstrap URL/cookies must never be logged.
         def reply(self,code,body,media='application/json',headers=None):
-            raw=(json.dumps(body,ensure_ascii=False) if media=='application/json' else body).encode('utf-8')
+            raw=body if isinstance(body,bytes) else (json.dumps(body,ensure_ascii=False) if media=='application/json' else body).encode('utf-8')
             self.send_response(code)
             self.send_header('Content-Type',media+'; charset=utf-8')
             self.send_header('Content-Length',str(len(raw)))
@@ -353,6 +353,7 @@ def make_server(panel, port=0):
                 if parts.path=='/api/client-workflow':return self.reply(200,panel.client_workflow())
                 if parts.path=='/api/state':return self.reply(200,panel.snapshot())
                 if parts.path=='/api/lead':return self.reply(200,panel.detail(parse_qs(parts.query).get('id',[''])[0]))
+                if parts.path=='/geist-latin.woff2':return self.reply(200,(ASSETS/'geist-latin.woff2').read_bytes(),'font/woff2')
                 assets={'/errors.js':('errors.js','text/javascript'),'/workflow.js':('workflow.js','text/javascript'),'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}
                 if parts.path in assets:
                     name,media=assets[parts.path];return self.reply(200,(ASSETS/name).read_text(),media)

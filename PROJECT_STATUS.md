@@ -1,13 +1,14 @@
 # Project status
 
-Last documentation review: **2026-11-29**, Asia/Bangkok. This review edits local
-documentation and removes obsolete documentation metadata only. No staging, commit, push, deployment or live-service query occurred.
+Last update: **2026-11-29**, Asia/Bangkok. Local UI/UX, research-provider and qualification work follows the earlier
+documentation handover. No staging, commit, push, installed-app update, live
+Notion/Gmail access or production changes occurred.
 
 ## Baseline
 
-- Source version: **0.19.0**, `acquisition_agent/__init__.py`.
-- Checkout: `feature/evidence-outreach-20261127`, HEAD `18ab308c`;
-  working tree was clean when this review began.
+- Source version: **0.20.0**, local and unreleased; previously deployed source was v0.19.0, `acquisition_agent/__init__.py`.
+- Checkout: `feature/evidence-outreach-20261127`, HEAD `ad601f69` (owner committed the documentation handover);
+  working tree was clean when UI work began.
 - Remote: `Shine192/autoclient-acquisition`. Remote refs were not fetched today.
 - Conversation records PR #23 merged as `bd2db5e653ce363fa1a36db78aa72e85e11fe2a5`
   on November 27, with the Mac update installed and restarted. This is a dated
@@ -39,6 +40,34 @@ Several older records still had missing/mismatched evidence and lower scores.
 November 23 repairs did not remain consistently reflected by November 27–28.
 The cause is **unconfirmed**; local sync overwriting research is a hypothesis,
 not an established diagnosis. Do not reapply old repair scripts blindly.
+
+## Local UI update
+
+The dashboard now uses a consolidated neutral/blue system with a self-hosted
+Geist font, compact overview, mobile navigation drawer, mobile opportunity cards,
+progressive filters/research options and fragment/back navigation. Wording clearly
+separates the Mac agent from hosted delivery and current sequences from legacy
+follow-ups. The visual refresh preserves approval and delivery history; the
+requested qualification change is described below. Operational state is untouched. See
+[dashboard details](docs/DASHBOARD.md). Browser/skill findings are recorded with
+checks below; this is not a claim of deployment or a complete accessibility audit.
+
+## Prepared locally in this update
+
+- Choose OpenAI API, Gemini `gemini-3.5-flash-lite`, or manual ChatGPT per research
+  session. Gemini key setup is private; no paid fallback/retry or billing activation.
+- Minimum fit is **49 inclusive** in sample policy; results eligibility uses the
+  configured policy. Score calculation itself and evidence/contact guards remain.
+- Shared subject guidance now emphasizes a relevant service, concise truthful
+  wording, posted-job instructions and reply-based experiments. Editor shows counts.
+- Fixed a leftover removed-shortcut reference that caused the UI to incorrectly
+  report a connection failure after a successful state fetch.
+
+**Not activated:** real provider access, Google free-tier quota, installed app,
+live Notion and encrypted hosted sending policy were not changed or tested.
+Source publication alone will not lower the minimum inside the encrypted ledger.
+Migrate the intended private minimum and review policy approval before dispatch;
+retain all history, exact row approvals and other checks. See [handover](HANDOVER.md).
 
 ## Checks
 

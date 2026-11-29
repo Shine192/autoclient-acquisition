@@ -27,15 +27,39 @@ person-level enrichment. Import never approves or sends; duplicates stay intact.
 
 ## Credentials and bounded usage
 
-The standalone app needs its own OpenAI and Firecrawl API credentials. ChatGPT
-Plus/Claude Pro do not supply them. `Configure-Automatic-Research.command` exists
-here, but configure the intended installation privately; the command writes its
-local .env. Never paste keys in chat or install examples over private config.
+Choose an assistant when creating a discovery session. Its provider is saved
+with that session; changing the form requires a new session. Old sessions retain
+OpenAI as their default. No provider fallback or automatic purchase occurs.
 
-`automatic.py` currently fixes model `gpt-6-luna` with no paid model fallback.
-Availability, current provider prices and current credits are not checked by
-this documentation review. Code price constants are dated estimates, not current
-vendor quotes. No automatic purchase or subscription is implemented.
+| Choice | Access |
+| --- | --- |
+| OpenAI API | `OPENAI_API_KEY`, separate API billing; existing fixed `gpt-6-luna` model |
+| Gemini API | `GEMINI_API_KEY`, fixed `gemini-3.5-flash-lite`; your Google project controls free/paid tier and quota |
+| Manual ChatGPT | Copy prompt → use your chat plan → paste JSON; no model API key |
+
+Automatic choices also require `FIRECRAWL_API_KEY` for search. Configure only the
+intended installation using its `Configure-Automatic-Research.command`, then
+restart. Hidden Terminal prompts preserve blank fields and save keys in a private
+`.env` (mode 600). Never paste credentials in chat. The research CLI also accepts
+`--provider openai|gemini`; dashboard selections do not affect unrelated legacy
+`--ai` drafting commands.
+
+Checked November 29, 2026: [ChatGPT billing and API billing are separate](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+[Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+lists free input/output on the free tier, and USD 0.30 input / 2.50 output per
+million tokens on the standard paid tier. Free-tier content may be used to
+improve Google's products. An API key cannot establish its project's billing
+tier: use a free-tier project for free usage. Account quota/model access has not
+been tested here. Gemini's free tier does not include Google Search grounding;
+this implementation keeps the existing fetched-page evidence and Firecrawl flow.
+
+Gemini uses the documented [generateContent API](https://aistudio.google.com/api-reference/generate-content),
+JSON output and a header key. Its reservation and usage estimate use the paid-tier
+equivalent even on free projects, counting reasoning tokens. These values are
+allowance estimates, not actual invoices. Unknown/excess usage stops further
+research. Provider errors retain the reservation and never retry or switch to
+OpenAI. Existing OpenAI price constants retain their earlier verification date;
+this update did not revalidate OpenAI model pricing.
 
 - Up to three search queries, ten results each; two credits reserved per search.
 - Up to three public page attempts and one model request per candidate.
