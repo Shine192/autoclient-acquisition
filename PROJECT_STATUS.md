@@ -1,14 +1,15 @@
 # Project status
 
-Last update: **2026-11-29**, Asia/Bangkok. Local UI/UX, research-provider and qualification work follows the earlier
-documentation handover. No staging, commit, push, installed-app update, live
-Notion/Gmail access or production changes occurred.
+Last update: **2026-11-30**, Asia/Bangkok. Owner approved live private policy
+and unsent-contact repairs. No source staging, commit, push, installation or
+code deployment was performed by this task. Private encrypted delivery state
+was updated as authorized; this necessarily persists its own state-branch commit.
 
 ## Baseline
 
 - Source version: **0.20.0**, local and unreleased; previously deployed source was v0.19.0, `acquisition_agent/__init__.py`.
-- Checkout: `feature/evidence-outreach-20261127`, HEAD `ad601f69` (owner committed the documentation handover);
-  working tree was clean when UI work began.
+- Checkout: `feature/evidence-outreach-20261127`, HEAD `4c6c684d` (owner committed the UI/qualification source update);
+  working tree was clean when this delivery-repair task began.
 - Remote: `Shine192/autoclient-acquisition`. Remote refs were not fetched today.
 - Conversation records PR #23 merged as `bd2db5e653ce363fa1a36db78aa72e85e11fe2a5`
   on November 27, with the Mac update installed and restarted. This is a dated
@@ -63,11 +64,41 @@ checks below; this is not a claim of deployment or a complete accessibility audi
 - Fixed a leftover removed-shortcut reference that caused the UI to incorrectly
   report a connection failure after a successful state fetch.
 
-**Not activated:** real provider access, Google free-tier quota, installed app,
-live Notion and encrypted hosted sending policy were not changed or tested.
-Source publication alone will not lower the minimum inside the encrypted ledger.
-Migrate the intended private minimum and review policy approval before dispatch;
-retain all history, exact row approvals and other checks. See [handover](HANDOVER.md).
+## November 30 live correction and remaining work
+
+- Verified **49 inclusive** in both private policies and the Notion approval-view
+  filter; other view settings were preserved. The Mac remains draft-only.
+  Atomic change preserved receipts, queue, counts, suppressions and limits.
+- Production no-send review: 16 imported approvals, 10 held, six reported queued.
+  Subsequently, two held contact records received official-page evidence and were
+  returned to Needs Review; one stale displayed score was recalculated.
+- Prepared a local fix for selected named/admin/company-Gmail contacts: exact
+  official URL plus contact quotation, bounded refresh, no address guessing or
+  automatic approval. **Code publication/installation is still pending.**
+- Remaining holds reflect targeting, personalization or contact/purpose gaps.
+  Do not lower scores further or erase diagnostics to make these rows send.
+- No direct email send was invoked. Normal scheduled delivery of approved,
+  eligible records remains possible under the owner's approved change.
+
+See [Operations](docs/OPERATIONS.md), [Notion contact instructions](docs/ORIGINAL-OUTREACH.md)
+and [handover](HANDOVER.md). Provider access, Google API quotas, full installed-app
+code version and scheduler reliability were not revalidated.
+
+## Later November 30 blocked-record audit
+
+Live read: ten approved rows were blocked, with ten raw messages across four
+cause groups. Two earlier contact repairs and one score were no longer reflected;
+the actor is unconfirmed. A regression reproduces how Mac preparation can replace
+new Notion research with a stale local seed. The local fix makes current complete
+Notion research authoritative and preserves manually selected source URLs. Invalid
+remote research remains held without overwriting it.
+
+Also prepared: grouped nonredundant blocked explanations, retained raw errors and
+all gates, and replaced the misleading campaign wording with missing research
+context guidance. Full offline suite: 528 passing tests. See
+[error-center audit](docs/ERROR-CENTER.md) and [validation](VALIDATION.md).
+These corrections still need owner publication and a separate Mac app update.
+This later audit made no live record or sender-policy mutations.
 
 ## Checks
 
@@ -95,5 +126,6 @@ the placeholder portfolio link and old limits/follow-up/timezone instructions.
 | 2 | Real outreach effectiveness and current paid-test/repeat-client outcomes unknown | Review the small approved cohort and record real human replies, paid work and acquisition time with denominators |
 | 2 | Three-second reply/send race, heuristics and bounded Git ledger remain limitations | See architecture/recovery; do not promise exactly-once inbox delivery or unlimited scale |
 
-No documentation-work blocker remains. Live runtime, current Notion statuses,
-external scheduler and sender authentication were deliberately not rechecked.
+Remaining release blocker: publish the prepared contact-verification correction
+through the owner’s GitHub Desktop workflow. Current sender authentication and
+external scheduler cadence were not re-tested; source-incomplete rows need research.

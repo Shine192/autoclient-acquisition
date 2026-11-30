@@ -74,8 +74,9 @@ Review the recipient, sources, quote, main email and one follow-up in Notion.
 Actual **STATUS = Approve** authorizes that exact pair. The hosted sender checks
 eligibility and delivers Monday–Friday, company-local 08:00–11:00, with a global
 50-attempt Bangkok-day ceiling and at least 180 seconds between attempts.
-The local sample minimum qualification is now **49/100 inclusive**. Private Mac
-and hosted policies remain unchanged until deliberately migrated and reviewed.
+The minimum qualification is **49/100 inclusive**. The owner-authorized private
+Mac and hosted policy correction was verified November 30; see [Operations](docs/OPERATIONS.md).
+The named/manual-contact code correction is still local and awaits publication.
 One no-reply follow-up is due after two company-local business days. Any reply
 stops it; replies are drafted for human review. Approval cannot bypass missing
 contact/source evidence, qualification, suppression or uncertain delivery.

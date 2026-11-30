@@ -84,4 +84,27 @@ def blockers(store, lead, config, profile, preferences, exclusions):
 
 
 def message(issues):
-    return 'Approved but blocked:\n' + '\n'.join('- ' + issue for issue in issues)
+    return 'Approved but blocked:\n' + '\n'.join('- ' + issue for issue in display_issues(issues))
+
+
+def display_issues(issues):
+    """Remove repeated explanations, not eligibility checks or audit evidence."""
+    unique=list(dict.fromkeys(issues))
+    targeting=[x for x in unique if x.startswith(('Missing exact ', 'Location quote ', 'Industry quote ',
+        'Observed company location ', 'Observed company type ', 'Observed industry '))]
+    result=[]
+    for issue in unique:
+        if issue in targeting:
+            if issue!=targeting[0]:continue
+            dimensions=[]
+            for label,words in (('office location',('location',)),('company type',('company type','company_type')),('industry',('industry',))):
+                if any(any(word in x.lower() for word in words) for x in targeting):dimensions.append(label)
+            issue='Research targeting needs repair: '+', '.join(dimensions)+'. Save exact official quotations matching the chosen audience.'
+        elif targeting and re.search(r'Sourced fit 0/100;.*Below qualification threshold',issue):
+            # Zero is already explained by failed research. The raw Error field
+            # and gate_errors still retain the independent minimum-score check.
+            continue
+        if issue=='Cloud campaign requires sourced location/type/industry evidence':
+            issue='Saved research context is missing; verify the office location, company type and applicable industry before approval'
+        result.append(issue)
+    return result

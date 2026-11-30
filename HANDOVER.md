@@ -110,9 +110,10 @@ validation before installing or publishing this source.
 The owner requested minimum fit **49 inclusive**. Source `config/sending.json`
 uses 49; ClientWorkflow now reads the configured value instead of hardcoding 75.
 This does not repair source/contact/targeting gaps or prove buying intent. The
-installed and encrypted hosted policies were not edited. Before activation,
-change only that field in each intended private policy, review policy summaries
-and approval fingerprints, and adjust any saved Notion view filtering at 75.
+installed and encrypted hosted policies were updated with explicit owner approval
+on November 30; see [Operations](docs/OPERATIONS.md) for the verified migration.
+The existing Notion Ready for your approval view was also updated to >=49,
+with all other filters, columns and sorting preserved and read back.
 Never copy the synthetic config over production, carry a stale policy approval,
 reset the ledger, or treat this as permission to rewrite exact email approvals.
 Use existing sending-plan/policy approval procedures in [Operations](docs/OPERATIONS.md).
@@ -124,3 +125,34 @@ GEMINI_API_KEY privately; no keys or live requests were used during checks.
 [Automatic research](docs/AUTOMATIC-RESEARCH.md) owns billing/setup details;
 [Outreach strategy](docs/OUTREACH-COPY-STRATEGY.md) owns researched subject guidance.
 Existing approved/sent drafts are not rewritten. UI shows subject counts/hints.
+
+### November 30 delivery repair
+
+Owner approved live private minimum 49 and unsent-record evidence repair. The
+atomic helper in `hosted_sender/qualification_policy.py` was tested and applied;
+transport evidence and all delivery history/queue records were preserved. A
+production-code no-send review refreshed the Notion diagnostics. Two contact
+records gained verified official-page evidence and were returned to Needs Review;
+one stale displayed score was recalculated. Do not restore their older backups
+or repeat a repair blindly: fetch current state/receipts first.
+
+The local manual-contact fix is in `manual_contact.py`, `review.py`, `delivery.py`,
+`hosted_sender/notion_import.py` and `worker.py`. It requires the selected address,
+its official source URL and an exact contact-purpose quotation. It fetches at most
+one missing explicit source per review, never guesses/changes an address and
+preserves application, suppression, exact approval and reply-stop checks. Tests
+cover positive named/admin/Gmail cases and missing/foreign/restricted evidence.
+Read [Notion instructions](docs/ORIGINAL-OUTREACH.md) before using it. This code
+has not been published or installed; the owner retains GitHub Desktop publication.
+
+### Preserve repairs across sync
+
+The later blocked-record audit is in [Errors & activity](docs/ERROR-CENTER.md).
+`notion_review.prepare` now reads authoritative current Notion research through
+the hosted parser before evaluating it, and does not serialize an older seed over
+existing Research Notes. Raw JSON/unique notes and selected contact URLs survive;
+invalid notes fail closed without writes. New evidence still requires review.
+`approval_checks.display_issues` only simplifies displayed reasons; raw errors and
+all eligibility checks remain. Missing research context is still a real hold;
+individual approval does not require starting a campaign. Publish the source and
+update the separate Mac runtime before expecting these local fixes to be active.

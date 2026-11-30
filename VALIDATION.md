@@ -1,11 +1,55 @@
 # Validation
 
+## Later November 30 blocked-record audit
+
+`.venv/bin/python -B -m unittest discover -s tests -q`: **528 tests passed**,
+19.376 seconds. Added regressions preserve newer remote Research Notes (including
+unique text and formatting), retain a selected contact source, reject malformed
+remote JSON without any PATCH, group cascading diagnostic causes without changing
+raw errors, and keep an independent 45/49 qualification failure visible. Stateful
+fixtures now include the canonical typed research fields returned by Notion.
+Earlier attempts exposed incomplete test fixtures; those were corrected before
+the final passing suite.
+
+A live schema-backed read found ten blocked approved records and ten distinct raw
+messages. Two prior contact repairs and one score had reverted; the author of the
+live writes was not established. No live records or sending policies were changed
+by this later audit. Source changes remain local and uninstalled/unpublished.
+Current checks include relative documentation links and `git diff --check`.
+
+## November 30 delivery correction
+
+Based on owner commit `4c6c684d`; source fixes remain uncommitted and unpublished.
+`.venv/bin/python -B -m unittest discover -s tests -q`: **522 tests passed**,
+19.659 seconds, with mocked services and isolated state. New tests cover selected
+named/admin/Gmail evidence, quotation/source boundaries, restricted routes,
+bounded refresh, no address substitution or approval, and atomic 75 → 49 policy
+migration with uncertain/stale policy rejection and history preservation.
+
+Separately authorized live operations verified 49 in Mac and encrypted hosted
+policies, preserved existing queue/history at migration, ran a no-send Notion
+review (16 imported / 10 held / six queued), repaired two unsent contacts with
+exact hosted-parser readback and unchanged drafts/recipients, and recalculated
+one stale score. The Notion approval-view filter was changed from >=75 to >=49;
+readback confirmed every other filter, visible column and sort was preserved.
+Two repaired records were returned to Needs Review. Normal
+scheduled sending was not disabled and may process approved eligible records;
+these repair operations invoked no direct mail dispatch. Private encrypted and
+record backups remain outside public tracked files. Provider authentication,
+delivery receipts for newly queued rows and scheduler cadence were not tested.
+
+The manual-contact code is local only. Production still uses its existing
+inbox rules until the owner publishes it. No claim of complete record repair,
+new transport self-test or new code activation is made.
+
+## November 29 UI/provider review (dated evidence)
+
 Local source **v0.20.0**, November 29, 2026 (Asia/Bangkok), based on checkout
 HEAD `ad601f69`. All current checks use fictional records, temporary state and
 mocked providers. Private check artifacts stay under ignored `local-only/ui-review/`
 and `.taste-skill/`; do not publish their authentication URLs or browser profiles.
 
-## Current checks
+### Checks executed November 29
 
 | Check | Actual result |
 | --- | --- |

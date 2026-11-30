@@ -49,6 +49,9 @@ class Worker:
         page=self.notion.request('pages/'+seed['notion_page_id'],'GET')
         current=read_lead(page,self.s['preferences'])
         if current['id']!=seed['id']:raise ValueError('Opportunity ID changed; review this record')
+        if current['status']=='Approve':
+            from acquisition_agent.manual_contact import refreshed
+            current=refreshed(current,self.research)
         return delivery.remote_lead(store,self.notion,current,persist=False,page=page)
 
     def preflight(self, item, store):
@@ -79,7 +82,10 @@ class Worker:
         campaign=self.q.db.get('campaign_'+campaign_id) if campaign_id else None
         if not campaign and not (approval_mode and not campaign_id):raise ValueError('Unknown campaign or approval policy')
         from acquisition_agent.targeting import target_check
-        if not lead.get('target_session') or target_check(lead):raise ValueError('Cloud campaign requires sourced location/type/industry evidence')
+        if not lead.get('target_session'):
+            raise ValueError('Saved research context is missing; verify the office location, company type and applicable industry before approval')
+        target_issues=target_check(lead)
+        if target_issues:raise ValueError('Research needs repair: '+'; '.join(target_issues))
         if not campaign or not campaign.get('target'):return
         target=validate_spec(campaign['target'],self.s['preferences'])
         if (lead.get('country')!=target['country'] or not city_matches(lead.get('location_city',''),target['city']) or

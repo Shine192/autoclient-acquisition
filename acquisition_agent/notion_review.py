@@ -4,7 +4,18 @@ from .providers import rich, research_notes
 
 
 def prepare(store, notion, lead, config, profile, prefs, exclusions):
-    current = delivery.remote_lead(store, notion, lead, persist=False)
+    page=notion.request('pages/'+lead['notion_page_id'],'GET')
+    saved_notes=delivery.field(page['properties'],'Research Notes')
+    if saved_notes:
+        # Notion owns research after sync, just as it owns message edits.
+        # A stale Mac seed must not erase a newer contact/source repair.
+        from hosted_sender.notion_import import read_lead
+        try:remote=read_lead(page,prefs)
+        except (ValueError,KeyError,TypeError):
+            raise ValueError('Notion research could not be read; preserved without overwriting it. Repair its structured Research Notes first.') from None
+        if remote['id']!=lead['id']:raise ValueError('Notion opportunity ID changed; research preserved')
+        lead={**lead,**remote}
+    current = delivery.remote_lead(store, notion, lead, persist=False,page=page)
     if current.get('status') in delivery.STOP | {'Sending', 'Sent'}:
         return current
     if any(x['lead_id'] == lead['id'] and x['state'] in ('sending', 'sent', 'uncertain')
@@ -39,8 +50,8 @@ def prepare(store, notion, lead, config, profile, prefs, exclusions):
     props = {'Research Check': {'select': {'name': check}},
              'Review Summary': {'rich_text': rich(summary)},
              'Match Score': {'number': result['score']},
-             'Research Notes': {'rich_text': rich(research_notes(facts))},
-             'Contact Source URL': {'url': facts.get('contact_source_url') or None}}
+             'Contact Source URL': {'url': page['properties'].get('Contact Source URL',{}).get('url') or facts.get('contact_source_url') or None}}
+    if not saved_notes:props['Research Notes']={'rich_text':rich(research_notes(facts))}
     from .simple_workflow import properties
     sequence_page=notion.request('pages/'+facts['notion_page_id'],'GET')
     if not sequence_page['properties'].get('Sequence Mode',{}).get('select'):

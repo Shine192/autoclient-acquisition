@@ -194,6 +194,8 @@ def remote_lead(store, notion, lead, persist=True, page=None):
     lead['design_quote'] = (p.get('Design Quote', {}).get('select') or {}).get('name') or None
     lead['portfolio_url'] = p.get('Portfolio Link',{}).get('url') or None
     lead['contact_review_notes'] = field(p, 'Contact Source Notes')
+    lead['manual_contact_source_url'] = p.get('Contact Source URL',{}).get('url') or ''
+    lead['manual_contact_quote'] = lead['contact_review_notes']
     lead['draft'] = {**lead.get('draft', {}), 'subject': field(p, 'email SUBJECT'), 'body': field(p, 'email body')}
     lead['scheduled_time'] = (p.get('Scheduled Time', {}).get('date') or {}).get('start')
     if remote_status == 'Approve':

@@ -47,3 +47,31 @@ shipped here. No generic current release installer is documented as available.
 Do not rerun handover/initialization over existing hosted history. Roll back code
 with the current state intact; never restore an old ledger/database over newer
 attempts or receipts. A code rollback does not automatically reconcile policy hashes.
+
+## Qualification policy correction — November 30, 2026
+
+With explicit owner approval, the installed Mac review policy and the encrypted
+hosted policy were changed from 75 to **49 inclusive** and read back. The existing Notion Ready for your approval view also changed
+from >=75 to >=49; readback confirmed every other filter, visible column and sort
+was preserved. This was a
+private policy operation, not a source deployment. The Mac remains draft-only.
+
+`hosted_sender/qualification_policy.py` is an explicit one-time 75 → 49 helper,
+not scheduled work. It requires the expected complete policy hash, an already
+verified individual-approval sender and no active uncertain attempt. Its atomic
+transaction changes only the minimum and control hash bindings, recording the
+old/new hashes and reason. The actual prior transport test receipt is retained;
+no new live self-test is claimed. Queue records, receipts, counters, suppression,
+paused state, limits and follow-up activation are preserved. Do not generalize
+this narrow migration to transport, content or arbitrary policy changes.
+
+The authorized no-send review imported 16 approvals, held 10 and reported six
+queued. Two held contacts were subsequently returned to Needs Review after
+contact-evidence repair, preserving their drafts/recipients. One stale displayed
+score was recalculated. Other records remain held for real targeting,
+personalization or contact gaps. No direct send operation was invoked; already
+approved eligible records remain subject to normal scheduled delivery.
+
+The manual-contact code correction remains local. Use the
+[contact-entry instructions](ORIGINAL-OUTREACH.md) after source publication;
+contact evidence alone does not remove unrelated research or purpose holds.
