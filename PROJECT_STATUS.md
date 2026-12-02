@@ -1,131 +1,79 @@
 # Project status
 
-Last update: **2026-11-30**, Asia/Bangkok. Owner approved live private policy
-and unsent-contact repairs. No source staging, commit, push, installation or
-code deployment was performed by this task. Private encrypted delivery state
-was updated as authorized; this necessarily persists its own state-branch commit.
+Last update: **2026-12-03**, Asia/Bangkok. Source **v0.21.0**. Owner explicitly
+approved the Mac installation and publication/merge to `Shine192/autoclient-acquisition`,
+overriding the earlier local-files-only restriction for this release.
 
-## Baseline
+## Release and checks
 
-- Source version: **0.20.0**, local and unreleased; previously deployed source was v0.19.0, `acquisition_agent/__init__.py`.
-- Checkout: `feature/evidence-outreach-20261127`, HEAD `4c6c684d` (owner committed the UI/qualification source update);
-  working tree was clean when this delivery-repair task began.
-- Remote: `Shine192/autoclient-acquisition`. Remote refs were not fetched today.
-- Conversation records PR #23 merged as `bd2db5e653ce363fa1a36db78aa72e85e11fe2a5`
-  on November 27, with the Mac update installed and restarted. This is a dated
-  deployment observation, not today's runtime health check.
+The Mac update was installed with minimum **49 inclusive** and draft-only local
+delivery preserved. Final release work is tracked in [PR #24](https://github.com/Shine192/autoclient-acquisition/pull/24);
+its GitHub state is authoritative for publication/merge. Starting baseline was
+`a9abe063` on `feature/evidence-outreach-20261127`; production main was `bd2db5e6`
+(v0.19) before this release. See [VALIDATION](VALIDATION.md) for actual checks.
+No direct mail send was invoked by this work. Normal hosted delivery remains
+subject to exact Notion approval, current eligibility and configured windows.
 
 ## Implemented
 
-- On-demand manual/API research, exact quoted evidence, conservative qualification,
-  published organizational contacts, source/robots checks and bounded API usage.
-- Notion as editor and final approval surface; one approval freezes the exact
-  main/follow-up pair. Source, price, recipient or content changes require review.
-- Hosted Gmail delivery, durable encrypted claims/receipts, reply/suppression stops,
-  company-local windows, spacing, limits and ambiguous-send reconciliation.
-- One follow-up after two business days; review-only response drafts.
-- Private Errors & activity dashboard for local, Notion and hosted incidents.
-- v0.19 prefers discovered official contact/service links within the existing
-  three-page budget and improves shared research/writing guidance.
+- Main table exposes company email, website, subject and review action. Main email
+  and one follow-up precede optional evidence and offer details in the dialog.
+- Ready for approval requires complete research and the local review gates.
+  Incomplete drafts appear under Needs research. Display labels never grant approval.
+- Cached `Approved but blocked:` records are hidden by default in the dashboard;
+  **Show hidden records needing correction** restores them. No records are deleted.
+  Additional diagnostic reasons remain expandable; raw evidence/gates are retained.
+- Primary Notion views prioritize NAME, EMAIL, WEBSITE, SUBJECT, BODY, follow-up,
+  STATUS. All contacts and Approved & delivery additionally require Error empty;
+  this hides correction rows more broadly than the dashboard's exact-prefix rule.
+  The existing incomplete-record view is named **3 · Needs research**. Its filter
+  was preserved. Ready view retains research checks and minimum 49.
+- Manual contact verification accepts exact published named/admin/company-Gmail
+  contacts with official URL and exact contact-purpose quotation; no guessed address.
+- Mac preparation preserves newer authoritative Notion Research Notes and selected
+  contact URLs. The updater now includes its shared `hosted_sender` parser.
+- OpenAI, Gemini and manual ChatGPT research choices, truthful subject guidance,
+  and the earlier responsive UI are included. Provider choice is frozen per session.
+- One Notion approval covers the exact main/follow-up pair; one no-reply follow-up
+  after two company-local business days. Any reply stops it; reply drafts need review.
 
-## Dated operational observations
+## Five hierarchy and density findings addressed
 
-November 28: three London agency records were prepared in Notion and connected
-to the Mac dashboard: Webspring, Enchant Agency and Melusine Studio. Readback
-through the sender parser verified exact drafts/evidence, score 75, USD 25–30,
-Needs Review, no preparation blockers, and no approval or send by that work.
-Do not assume these statuses are unchanged. Keep contacts and message exports
-out of public source. Aware Digital was also ready for review at that check.
+1. Missing company email/website in the main table → visible primary columns.
+2. Message buried below qualification → email review first.
+3. Follow-up separated from main review → preview beside the main draft workflow.
+4. Setup/campaign controls competing with daily work → optional disclosures.
+5. Holds, waiting and connection issues conflated → clearer display labels and
+   one primary problem with expandable additional checks.
 
-Several older records still had missing/mismatched evidence and lower scores.
-November 23 repairs did not remain consistently reflected by November 27–28.
-The cause is **unconfirmed**; local sync overwriting research is a hypothesis,
-not an established diagnosis. Do not reapply old repair scripts blindly.
+## Connections and pilot
 
-## Local UI update
+Read-only checks verified saved Firecrawl account and Notion source access.
+OpenAI returned **HTTP 401**, including after the owner reported replacing the
+key. The private installed `.env` contains one key entry; no key was exposed.
+The approved **up-to-three advertised freelance email-design jobs in London**
+pilot has **not run**. No paid draft generation or research run was started.
+Replace the installed key privately, recheck authentication, then run that
+specific draft-only pilot and read back its Notion records. No automatic retry.
 
-The dashboard now uses a consolidated neutral/blue system with a self-hosted
-Geist font, compact overview, mobile navigation drawer, mobile opportunity cards,
-progressive filters/research options and fragment/back navigation. Wording clearly
-separates the Mac agent from hosted delivery and current sequences from legacy
-follow-ups. The visual refresh preserves approval and delivery history; the
-requested qualification change is described below. Operational state is untouched. See
-[dashboard details](docs/DASHBOARD.md). Browser/skill findings are recorded with
-checks below; this is not a claim of deployment or a complete accessibility audit.
-
-## Prepared locally in this update
-
-- Choose OpenAI API, Gemini `gemini-3.5-flash-lite`, or manual ChatGPT per research
-  session. Gemini key setup is private; no paid fallback/retry or billing activation.
-- Minimum fit is **49 inclusive** in sample policy; results eligibility uses the
-  configured policy. Score calculation itself and evidence/contact guards remain.
-- Shared subject guidance now emphasizes a relevant service, concise truthful
-  wording, posted-job instructions and reply-based experiments. Editor shows counts.
-- Fixed a leftover removed-shortcut reference that caused the UI to incorrectly
-  report a connection failure after a successful state fetch.
-
-## November 30 live correction and remaining work
-
-- Verified **49 inclusive** in both private policies and the Notion approval-view
-  filter; other view settings were preserved. The Mac remains draft-only.
-  Atomic change preserved receipts, queue, counts, suppressions and limits.
-- Production no-send review: 16 imported approvals, 10 held, six reported queued.
-  Subsequently, two held contact records received official-page evidence and were
-  returned to Needs Review; one stale displayed score was recalculated.
-- Prepared a local fix for selected named/admin/company-Gmail contacts: exact
-  official URL plus contact quotation, bounded refresh, no address guessing or
-  automatic approval. **Code publication/installation is still pending.**
-- Remaining holds reflect targeting, personalization or contact/purpose gaps.
-  Do not lower scores further or erase diagnostics to make these rows send.
-- No direct email send was invoked. Normal scheduled delivery of approved,
-  eligible records remains possible under the owner's approved change.
-
-See [Operations](docs/OPERATIONS.md), [Notion contact instructions](docs/ORIGINAL-OUTREACH.md)
-and [handover](HANDOVER.md). Provider access, Google API quotas, full installed-app
-code version and scheduler reliability were not revalidated.
-
-## Later November 30 blocked-record audit
-
-Live read: ten approved rows were blocked, with ten raw messages across four
-cause groups. Two earlier contact repairs and one score were no longer reflected;
-the actor is unconfirmed. A regression reproduces how Mac preparation can replace
-new Notion research with a stale local seed. The local fix makes current complete
-Notion research authoritative and preserves manually selected source URLs. Invalid
-remote research remains held without overwriting it.
-
-Also prepared: grouped nonredundant blocked explanations, retained raw errors and
-all gates, and replaced the misleading campaign wording with missing research
-context guidance. Full offline suite: 528 passing tests. See
-[error-center audit](docs/ERROR-CENTER.md) and [validation](VALIDATION.md).
-These corrections still need owner publication and a separate Mac app update.
-This later audit made no live record or sender-policy mutations.
-
-## Checks
-
-See [VALIDATION.md](VALIDATION.md) for this review's actual commands and results.
-Offline tests do not establish inbox placement, automatic timer reliability,
-current account access or paid model availability.
-
-## Documentation issues resolved
-
-Consolidated setup/operations and current validation; labeled historical notes;
-removed the obsolete initial PR description and unused static release metadata
-(`SOURCE-SHA256.json`, `validation-summary.json`). The latter contained stale
-hashes and contradictory activation claims and had no code consumers. Corrected
-the placeholder portfolio link and old limits/follow-up/timezone instructions.
-
-## Known issues and next tasks
+## Remaining issues and next tasks
 
 | Priority | Evidence / limitation | Next action |
 | --- | --- | --- |
-| 1 | Older Notion research/fit values regressed after prior repairs; dated observation above | With owner-authorized live access, compare Notion, local SQLite and hosted notes around one sync; reproduce before changing code |
-| 1 | `hosted_sender/cli.py:policy_summary()` still describes separate follow-up approval | Align diagnostic wording with `simple_workflow.py` and hosted sequence behavior in a separate code change |
-| 1 | Native timer had multi-hour gaps; external checks observed Nov 18 | Inspect current provider execution history AND matching GitHub checks; a manual success is insufficient |
-| 2 | Public sample config retains legacy offers/campaign/follow-up defaults | Keep fixtures separate from production; review configuration/documentation alignment before any migration |
-| 2 | Local Python reports LibreSSL 2.8.3, no TLS 1.3 | Test a modern supported runtime and certificates separately; do not disable TLS verification |
-| 2 | Real outreach effectiveness and current paid-test/repeat-client outcomes unknown | Review the small approved cohort and record real human replies, paid work and acquisition time with denominators |
-| 2 | Three-second reply/send race, heuristics and bounded Git ledger remain limitations | See architecture/recovery; do not promise exactly-once inbox delivery or unlimited scale |
+| 1 | OpenAI rejects the saved key with 401 | Save a valid key privately in the installed app; recheck before the London pilot |
+| 1 | Chrome automation timed out even after the owner left it idle | Finish the requested Chrome-specific review when browser access works; six pages were checked in the in-app browser instead |
+| 1 | Native timer previously had multi-hour gaps | Inspect current provider execution history AND matching GitHub checks; release/test success alone does not prove cadence |
+| 2 | Prior research repairs regressed; stale-seed overwrite reproduced and fixed | Observe one normal Mac sync after release and compare Notion evidence without rewriting it |
+| 2 | Hosted policy-summary wording still describes separate follow-up approval | Align this diagnostic with current one-approval sequence behavior in a focused follow-up |
+| 2 | Public fixtures retain legacy offer/campaign/follow-up defaults | Never copy fixtures onto production; review any future migration explicitly |
+| 2 | Local Python uses LibreSSL 2.8.3 | Evaluate a modern runtime separately; retain TLS verification |
+| 2 | Cold-outreach effectiveness is unknown | Measure genuine replies, paid tests, repeat work and acquisition time with cohort denominators |
 
-Remaining release blocker: publish the prepared contact-verification correction
-through the owner’s GitHub Desktop workflow. Current sender authentication and
-external scheduler cadence were not re-tested; source-incomplete rows need research.
+Dashboard status uses saved/last successfully refreshed Notion state, not a live
+read on every render. Hidden rows still retain all delivery checks. Reply/send
+races, heuristic targeting and the bounded Git ledger remain limitations; no
+exactly-once inbox-delivery or complete accessibility claim is made.
+
+See [HANDOVER](HANDOVER.md), [Operations](docs/OPERATIONS.md) and
+[Errors & activity](docs/ERROR-CENTER.md). Dated prior checks and repair observations
+remain in [VALIDATION](VALIDATION.md); historical guidance is not current state.

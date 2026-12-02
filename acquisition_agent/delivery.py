@@ -177,6 +177,8 @@ def remote_lead(store, notion, lead, persist=True, page=None):
     lead['company_time_zone_source'] = p.get('Company Time Zone Source', {}).get('url') or ''
     remote_status = (p.get('STATUS', {}).get('status') or {}).get('name', '')
     lead['notion_status'] = remote_status
+    lead['delivery_state'] = field(p,'Delivery State')
+    lead['followup_draft'] = field(p,'Follow-up 1 Draft')
     lead['status'] = remote_status
     lead['approved'] = p.get('Approved', {}).get('checkbox', False)
     if page.get('_outreach_original') and remote_status == 'Ready':

@@ -81,3 +81,13 @@ retry sync of saved local work, not research/import or paid generation.
 Locks prevent overlapping local research and sync. Pause prevents new requests;
 an in-flight request may complete. The Mac must be awake for research/sync;
 hosted delivery is separate and follows [Client development](CLIENT-DEVELOPMENT.md).
+
+## Connection-check and pilot status
+
+On December 3, saved Firecrawl account access and the intended Notion source
+were verified read-only. OpenAI returned HTTP 401, including after a private key
+replacement was reported. The approved London advertised-job pilot (up to three,
+draft-only) has not started. Fix authentication before creating its research session;
+do not replay a started session or spend search allowance against a known failed key.
+See [OpenAI authentication guidance](https://help.openai.com/en/articles/6882433-incorrect-api-key-provided).
+Gemini access/free quota and research quality were not live-tested by this check.

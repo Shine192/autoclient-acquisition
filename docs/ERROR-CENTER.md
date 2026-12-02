@@ -76,8 +76,9 @@ research, preserves its raw JSON and unique notes, retains the selected source
 URL even when it is not yet verified, and holds unreadable research without a
 PATCH. Retaining a selected URL alone never verifies its recipient.
 
-These corrections are **local and unreleased**. The Mac preparation fix must
-also reach the installed Mac app; hosted publication alone does not update it.
+These corrections are included in **v0.21**. Current publication and Mac
+installation evidence is in [project status](../PROJECT_STATUS.md); hosted
+publication alone does not update the Mac.
 Do not repeatedly overwrite live repairs while the stale writer is still active.
 Use [manual-contact instructions](ORIGINAL-OUTREACH.md) and repair real evidence,
 then review again after the corrected runtime is installed/published.

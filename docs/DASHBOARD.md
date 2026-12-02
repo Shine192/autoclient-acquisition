@@ -1,13 +1,23 @@
 # Acquisition workspace UI
 
-Local source **v0.20.0**, November 29, 2026. Prepared in this repository only;
-not installed in the separate Mac app or published. Use [README](../README.md)
+Source **v0.21.0**, December 3, 2026. Installation/release observations are in
+[project status](../PROJECT_STATUS.md). Use [README](../README.md)
 for an isolated development server and [Operations](OPERATIONS.md) for real work.
 
 ## Interface
 
-- Overview puts the pipeline and review actions before redundant setup guidance.
-  Screening totals are grouped; they are not predictions of client interest.
+- Overview defaults to Ready for approval and exposes company email, website,
+  subject and review. The dialog puts main email and one follow-up before optional
+  evidence and offer scope. Screening totals and diagnostics are collapsed.
+- Incomplete drafts appear under Needs research. Ready for approval uses local
+  review gates; it does not authorize mail or prove a current hosted dispatch result.
+- Saved/last refreshed `Approved but blocked:` records are hidden by default.
+  Show hidden records needing correction restores them without changing status,
+  deleting records or bypassing gates. The same checkbox reveals blocked local
+  outbox attempts. Cached state can lag Notion until a successful refresh.
+- Waiting is labeled Scheduled, held rows Needs correction, incomplete research
+  Needs research, and replied/excluded rows Stopped. Connection failures remain
+  in Errors & activity. Review shows one primary reason with other checks expandable.
 - Find clients defaults to Agency. Current market shortcuts fill the existing
   audience controls. Agency/offer guidance, optional client industries, local
   campaign options and technical research allowances use progressive disclosure.

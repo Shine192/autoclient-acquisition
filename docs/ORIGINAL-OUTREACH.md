@@ -39,9 +39,8 @@ checked again before sending. A public address is not proof of purchasing intent
 
 `manual_contact.py` implements this correction; `worker.py` uses it only for an
 approved Notion row. `delivery.py` and `notion_import.py` read the actual source
-URL and quotation fields. The correction is prepared locally, **not published or
-installed** as of November 30. Production still uses its earlier inbox rules.
-The owner publishes source through GitHub Desktop. Evidence edits change the
+URL and quotation fields. The correction is included in v0.21; see
+[project status](../PROJECT_STATUS.md) for installation and publication evidence. Evidence edits change the
 reviewed sequence: repair first, then review and approve again. Never clear a
 blocked state by hand; the next successful sender review updates it.
 
@@ -49,3 +48,13 @@ The local Mac-preparation correction described in [Errors & activity](ERROR-CENT
 also prevents older local research from clearing newer Notion repairs. That fix
 needs the separate Mac runtime update; changing only the sender cannot protect
 against an old Mac process writing stale evidence back.
+
+## Simplified views
+
+The December 3 primary views show NAME, EMAIL, WEBSITE, SUBJECT, BODY,
+Follow-up 1 Draft and STATUS. All contacts and Approved & delivery require
+Error empty while preserving their earlier filters; this hides correction rows
+without deleting them. Ready for your approval retains its research-ready and
+49 minimum checks. The incomplete-record view is named **3 · Needs research**;
+its filter is preserved. Use that view or adjust a view filter to inspect held
+records. Visibility does not change eligibility, approval or delivery history.

@@ -89,7 +89,8 @@ See [architecture](docs/ARCHITECTURE.md) for data flow. Start with these files:
 5. Follow [operations/recovery](docs/OPERATIONS.md). Never reset/reinitialize the
    ledger, copy sample config onto production, or retry an uncertain send.
 6. Update affected docs before finishing. Leave changes local unless the owner
-   explicitly authorizes staging/publication. This handover task authorizes none.
+   explicitly authorizes staging/publication. The December 3 release has explicit installation/publication/merge authorization;
+   do not generalize that authorization to later changes.
 
 For the limited IR Solutions HR work-enquiry exception and Prism's historical
 quote, read [WORK-ENQUIRIES.md](docs/WORK-ENQUIRIES.md) and `approval_checks.py`.
@@ -98,7 +99,7 @@ Cloudflare/D1 migration remains deferred. See [decision history](docs/HISTORY.md
 
 ## Local UI continuation
 
-Unreleased v0.20 changes and design decisions are in
+v0.21 changes and design decisions are in
 [Dashboard](docs/DASHBOARD.md). The visual refresh serves the licensed font as a private binary asset; existing
 authorization and CSP remain. Research backend changes are described below. Keep mobile
 navigation/filter state separate from the approval/sender state. Private QA profiles
@@ -121,7 +122,7 @@ Use existing sending-plan/policy approval procedures in [Operations](docs/OPERAT
 Provider choice is frozen in discovery `spec.ai_provider`: openai (legacy default),
 gemini or manual. `automatic.py` handles bounded research generation; Gemini uses
 `gemini-3.5-flash-lite`, JSON generateContent and reasoning-aware usage. Setup adds
-GEMINI_API_KEY privately; no keys or live requests were used during checks.
+GEMINI_API_KEY privately. Current connection-check results belong in project status.
 [Automatic research](docs/AUTOMATIC-RESEARCH.md) owns billing/setup details;
 [Outreach strategy](docs/OUTREACH-COPY-STRATEGY.md) owns researched subject guidance.
 Existing approved/sent drafts are not rewritten. UI shows subject counts/hints.
@@ -143,7 +144,7 @@ one missing explicit source per review, never guesses/changes an address and
 preserves application, suppression, exact approval and reply-stop checks. Tests
 cover positive named/admin/Gmail cases and missing/foreign/restricted evidence.
 Read [Notion instructions](docs/ORIGINAL-OUTREACH.md) before using it. This code
-has not been published or installed; the owner retains GitHub Desktop publication.
+is included in v0.21; current installation and PR status are in PROJECT_STATUS.md.
 
 ### Preserve repairs across sync
 
@@ -154,5 +155,19 @@ existing Research Notes. Raw JSON/unique notes and selected contact URLs survive
 invalid notes fail closed without writes. New evidence still requires review.
 `approval_checks.display_issues` only simplifies displayed reasons; raw errors and
 all eligibility checks remain. Missing research context is still a real hold;
-individual approval does not require starting a campaign. Publish the source and
-update the separate Mac runtime before expecting these local fixes to be active.
+individual approval does not require starting a campaign. The Mac updater includes the shared hosted parser required by this correction.
+Both sender publication and the separate Mac update are necessary; consult current status.
+
+### Daily review and continuation
+
+`presentation.py` owns display-only labels. `panel.snapshot()` applies local review
+gates before presenting Ready for approval; it consumes cached Notion row states
+from `error_center.py`, without adding a network request per render. Hidden
+`Approved but blocked:` rows are preserved and recoverable with the Overview
+checkbox. Notion primary views use Error empty, a broader visibility filter;
+Needs research retains access to incomplete records. See [Dashboard](docs/DASHBOARD.md).
+
+The approved first automatic pilot is up to three advertised freelance
+email-design jobs in London, draft-only with approval in Notion. Check current
+[connection/pilot status](PROJECT_STATUS.md) before spending research allowance.
+ChatGPT Plus does not supply API access or credit. Never expose keys in a handover.

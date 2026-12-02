@@ -46,3 +46,10 @@ the November 29, 2026 documentation review. User instructions take precedence.
   the owner will commit/push through GitHub Desktop.
 - Future explicit owner authorization can change that scope. Keep work concrete
   and tested before seeking any required approval.
+
+## Current release authorization
+
+On December 3, 2026 the owner explicitly approved the v0.21 Mac installation and
+public GitHub release/merge, superseding the earlier local-only restriction for
+this release. This is not standing approval for unrelated future publication.
+Keep actual release, connection and pilot evidence in PROJECT_STATUS.md.

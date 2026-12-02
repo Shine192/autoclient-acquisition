@@ -4,7 +4,7 @@ Research suitable clients, prepare evidence-backed email drafts, review them in
 Notion, and deliver approved sequences through a guarded GitHub sender.
 This is a single-user tool for Shine's Figma email-design and Klaviyo services.
 
-Local UI source is v0.20.0 (unreleased); the existing installed app is separate.
+Source is v0.21.0; the existing installed app remains a separate runtime.
 See [dashboard changes](docs/DASHBOARD.md) before installation.
 
 Start with [project status](PROJECT_STATUS.md), [handover](HANDOVER.md), and
@@ -76,7 +76,8 @@ eligibility and delivers Monday–Friday, company-local 08:00–11:00, with a gl
 50-attempt Bangkok-day ceiling and at least 180 seconds between attempts.
 The minimum qualification is **49/100 inclusive**. The owner-authorized private
 Mac and hosted policy correction was verified November 30; see [Operations](docs/OPERATIONS.md).
-The named/manual-contact code correction is still local and awaits publication.
+The release includes manual-contact verification and preservation of newer Notion evidence.
+Publication and runtime observations are tracked in [project status](PROJECT_STATUS.md).
 One no-reply follow-up is due after two company-local business days. Any reply
 stops it; replies are drafted for human review. Approval cannot bypass missing
 contact/source evidence, qualification, suppression or uncertain delivery.

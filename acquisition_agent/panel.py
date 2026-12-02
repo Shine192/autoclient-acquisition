@@ -99,6 +99,17 @@ class Panel:
             task_snapshot=task_rows(store)
             busy_snapshot=self.busy.locked() or any(t['status'] in ('Queued','Running') for t in task_snapshot)
             leads = store.leads()
+            from .presentation import record_state
+            from .error_center import cached
+            row_states=cached(store).get('row_states',{})
+            labels={lead['id']:record_state(lead,sending,prefs,exclusions,row_states.get(lead['id'],'')) for lead in leads}
+            for lead in leads:
+                if labels[lead['id']]['ui_status']=='Ready for approval':
+                    try:
+                        _, result=review.evaluate(store,lead,sending,profile,prefs,exclusions)
+                        if result['blockers']:labels[lead['id']]['ui_status']='Needs research'
+                    except (ValueError,KeyError,TypeError):
+                        labels[lead['id']]['ui_status']='Needs research'
             for lead in leads:
                 if lead.get('status') not in TERMINAL:
                     candidate=review.sourced_candidate(lead)
@@ -112,7 +123,7 @@ class Panel:
                     'profile':{k:profile.get(k) for k in ('preferred_name','sender_email','portfolio_url','location','availability','email_signature')},
                     'preferences':{k:prefs.get(k) for k in ('title_keywords','required_skills_any','countries','weekly_capacity_hours','max_post_age_days','design_rate_usd')},
                     'sending':{k:sending.get(k) for k in ('mode','daily_limit','minimum_fit_score','timezone','send_hours','follow_ups_enabled','schedule_basis','send_weekdays','minimum_interval_seconds','campaign_required')},
-                    'leads':[{k:lead.get(k) for k in ('id','company','title','kind','status','country','score','email','url','website','discovered_at','notion_page_id','reasons','is_demo','location_city','industry','type')} | {'has_draft':bool(lead.get('draft')),'session_id':(lead.get('target_session') or {}).get('id')} for lead in leads],
+                    'leads':[{k:lead.get(k) for k in ('id','company','title','kind','status','country','score','email','url','website','discovered_at','notion_page_id','reasons','is_demo','location_city','industry','type')} | {**labels[lead['id']], 'email_subject':(lead.get('draft') or {}).get('subject',''), 'has_draft':bool(lead.get('draft')),'session_id':(lead.get('target_session') or {}).get('id')} for lead in leads],
                     'campaign':campaigns.active(store),
                     'outbox':[{k:item[k] for k in ('id','lead_id','stage','mode','state','recipient','error','due_at','sent_at')} for item in outbox],
                     'tasks':task_snapshot, 'busy':busy_snapshot,
@@ -135,7 +146,7 @@ class Panel:
             if not os.getenv('NOTION_TOKEN'):readiness['blockers'].append('Connect Notion in this local app before approving.')
             if setup_issue:readiness['blockers'].append(setup_issue)
             readiness['can_approve']=not readiness['blockers']
-            return {k:lead.get(k) for k in ('id','company','title','kind','status','country','url','email','reasons','source_documents','source_text','draft','draft_error','research_warning','remote_eligibility','notion_page_id','rate_per_email','currency','hours_per_week')} | {'prompt':draft_prompt(lead,profile,prefs), 'offer':delivery.recommend(lead,sending), 'review':readiness}
+            return {k:lead.get(k) for k in ('id','company','title','kind','status','country','url','email','reasons','source_documents','source_text','draft','draft_error','research_warning','remote_eligibility','notion_page_id','rate_per_email','currency','hours_per_week','website','followup_draft')} | {'prompt':draft_prompt(lead,profile,prefs), 'offer':delivery.recommend(lead,sending), 'review':readiness}
         finally:
             store.db.close()
 

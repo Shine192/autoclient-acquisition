@@ -1,5 +1,33 @@
 # Validation
 
+## December 3 v0.21 release checks
+
+- Full offline suite: **531 tests passed**, 19.502 seconds including the final
+  shared-parser installer and hidden-outbox corrections. The restricted first
+  attempt failed to bind temporary HTTP test servers; the permitted rerun passed.
+- New display regressions cover hiding without mutation/approval, distinct stopped
+  and scheduled labels, and incomplete drafts remaining Needs research. Installer
+  regression also verifies shared parser replacement and preservation of its backup.
+- Six pages and the email dialog were inspected with fictional records in the
+  in-app browser at **1920×1080**, with no document horizontal overflow. Overview
+  also had no document overflow at 1440×900, 1280×800 and 390×844. This is not a
+  complete phone interaction or accessibility audit. Hidden-record recovery was
+  verified: enabling the checkbox restored the third fictional held record.
+- Requested **Chrome review remains incomplete**: browser/native automation
+  timed out after the owner left Chrome idle. The fallback is not Chrome evidence.
+- Authorized read-only connections: Firecrawl account and Notion source passed;
+  OpenAI returned HTTP 401, including after reported private key replacement.
+  No automatic London research run, paid generation or direct email dispatch ran.
+- Authorized Notion view changes were read back: primary fields reordered, Error
+  empty added to All contacts and Approved & delivery, incomplete view renamed
+  Needs research with filter preserved. No records were deleted.
+- Mac v0.21 installation verified minimum49 and draft-only. Final files and
+  shared parser are reinstalled after release checks, preserving private state.
+- Release authorization explicitly covers installation, publication and merging
+  PR #24; current GitHub state is available at the PR link in PROJECT_STATUS.md.
+
+Earlier observations below are dated history, not current release limitations.
+
 ## Later November 30 blocked-record audit
 
 `.venv/bin/python -B -m unittest discover -s tests -q`: **528 tests passed**,
@@ -14,7 +42,7 @@ the final passing suite.
 A live schema-backed read found ten blocked approved records and ten distinct raw
 messages. Two prior contact repairs and one score had reverted; the author of the
 live writes was not established. No live records or sending policies were changed
-by this later audit. Source changes remain local and uninstalled/unpublished.
+by this later audit. At that audit, source changes remained local and uninstalled/unpublished.
 Current checks include relative documentation links and `git diff --check`.
 
 ## November 30 delivery correction
@@ -38,7 +66,7 @@ these repair operations invoked no direct mail dispatch. Private encrypted and
 record backups remain outside public tracked files. Provider authentication,
 delivery receipts for newly queued rows and scheduler cadence were not tested.
 
-The manual-contact code is local only. Production still uses its existing
+At that check, the manual-contact code was local only. Production used its existing
 inbox rules until the owner publishes it. No claim of complete record repair,
 new transport self-test or new code activation is made.
 
