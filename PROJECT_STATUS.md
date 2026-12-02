@@ -10,8 +10,8 @@ The final Mac update was installed with minimum **49 inclusive** and draft-only
 local delivery preserved. Hash verification confirmed seven protected files,
 including credentials, policy and SQLite history, were unchanged; UI and shared
 parser files match the source. [PR #24](https://github.com/Shine192/autoclient-acquisition/pull/24) is **merged**,
-merge commit `4ce52cf89683dc757bd3698b9b8236f51c21ff59`. GitHub CI did not
-start for the branch or merged commit at the release check; no CI pass is claimed. Starting baseline was
+merge commit `4ce52cf89683dc757bd3698b9b8236f51c21ff59`. GitHub CI initially lagged, then passed for the merged code and the final
+documentation commit `7424fd7a`: [successful run](https://github.com/Shine192/autoclient-acquisition/actions/runs/46936839764). Starting baseline was
 `a9abe063` on `feature/evidence-outreach-20261127`; production main was `bd2db5e6`
 (v0.19) before this release. See [VALIDATION](VALIDATION.md) for actual checks.
 No direct mail send was invoked by this work. Normal hosted delivery remains

@@ -25,8 +25,9 @@
   parser bytes match source; hashes of seven protected credential/policy/history
   files were unchanged. The temporary fictional preview server was stopped.
 - PR #24 merged as `4ce52cf89683dc757bd3698b9b8236f51c21ff59`. GitHub Actions
-  was enabled, but no branch/merge CI run appeared even after refreshing the PR
-  event. No GitHub CI pass is claimed; local suite evidence is separate.
+  initially lagged even after refreshing the PR event. Subsequent checks verified
+  success for the code merge and documentation commit `7424fd7a`
+  ([run](https://github.com/Shine192/autoclient-acquisition/actions/runs/46936839764)).
 
 PR #24 conflicted with the earlier production squash in four files. Resolution
 retained the newer source version, subject guidance, evidence-preservation tests
