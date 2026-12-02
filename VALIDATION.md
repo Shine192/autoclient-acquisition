@@ -26,6 +26,12 @@
 - Release authorization explicitly covers installation, publication and merging
   PR #24; current GitHub state is available at the PR link in PROJECT_STATUS.md.
 
+PR #24 conflicted with the earlier production squash in four files. Resolution
+retained the newer source version, subject guidance, evidence-preservation tests
+and documentation. The resolved tree introduced no source difference from the
+verified v0.21 tree. JavaScript syntax, 87 Python syntax parses, 131 relative links
+and `git diff --check` passed. Full suite was repeated on the resolved tree.
+
 Earlier observations below are dated history, not current release limitations.
 
 ## Later November 30 blocked-record audit
