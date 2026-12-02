@@ -31,11 +31,13 @@ def sourced_candidate(lead):
         allowed=allowed-{'help','support','booking','press','careers','jobs','hr','recruitment','talent'}
     addresses={}
     from .approval_checks import published_work_enquiry
+    from .manual_contact import matches as manual_contact_matches
     for doc in documents:
         work_enquiry = published_work_enquiry(value, doc)
         for address in re.findall(EMAIL_PATTERN,doc['text'],re.I):
             address=address.lower()
-            if address.split('@')[0] in allowed or (work_enquiry and address == value.get('email', '').lower().strip()):
+            manual_selected=(address==value.get('email','').lower().strip() and manual_contact_matches(value,doc))
+            if address.split('@')[0] in allowed or manual_selected or (work_enquiry and address == value.get('email', '').lower().strip()):
                 addresses.setdefault(address,doc['url'])
     address=value.get('email','').lower().strip()
     if not address and len(addresses)==1:

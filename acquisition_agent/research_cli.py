@@ -17,7 +17,7 @@ def load_settings(root):
     for line in (root/'.env').read_text().splitlines():
         if '=' not in line or line.lstrip().startswith('#'):continue
         key,value=line.split('=',1)
-        if key.strip() in ('NOTION_TOKEN','NOTION_API_KEY','OPENAI_API_KEY','FIRECRAWL_API_KEY'):
+        if key.strip() in ('NOTION_TOKEN','NOTION_API_KEY','OPENAI_API_KEY','GEMINI_API_KEY','FIRECRAWL_API_KEY'):
             os.environ[key.strip()]=value.strip().strip('\"').strip("'")
     if not os.getenv('NOTION_TOKEN') and os.getenv('NOTION_API_KEY'):
         os.environ['NOTION_TOKEN']=os.environ['NOTION_API_KEY']
@@ -36,6 +36,7 @@ def main():
     p.add_argument('--industry',action='append',default=[])
     p.add_argument('--kind',choices=['Cold Outreach','Posted Job'],default='Cold Outreach')
     p.add_argument('--limit',type=int,default=3)
+    p.add_argument('--provider',choices=['openai','gemini'],default='openai')
     args=p.parse_args()
     root,s=load_settings(args.installation)
     # Harmless credential check before reserving credit or creating a session.
@@ -49,7 +50,7 @@ def main():
     store=Store(Path(args.state_dir).resolve() if args.state_dir else root/'state')
     try:
         spec={'country':args.country,'city':args.city,'company_type':args.company_type,
-              'industries':args.industry,'kind':args.kind,'limit':args.limit}
+              'industries':args.industry,'kind':args.kind,'limit':args.limit,'ai_provider':args.provider}
         session=create_session(store,spec,s['preferences'],s['profile'],s['exclusions'])
         def progress(result):
             print(json.dumps({k:result[k] for k in ('stage','researched','drafts','new','duplicates') if k in result}),flush=True)

@@ -43,8 +43,10 @@ def validate_spec(payload, prefs):
     limit=payload.get('limit',5)
     if type(limit) is not int or not 1<=limit<=20: raise ValueError('Choose 1–20 candidates')
     from .commercial import DEFAULT_QUOTE, quote_range
+    provider=payload.get('ai_provider','openai')
+    if provider not in ('openai','gemini','manual'):raise ValueError('Choose OpenAI API, Gemini API or manual ChatGPT')
     quote = payload.get('design_quote', DEFAULT_QUOTE);quote_range(quote)
-    return {'country':country,'city':city,'company_type':company_type,'industries':list(dict.fromkeys(industries)),'kind':kind,'limit':limit, 'design_quote':quote, 'agency_focus':bool(payload.get('agency_focus',False) and company_type=='Agency')}
+    return {'country':country,'city':city,'company_type':company_type,'industries':list(dict.fromkeys(industries)),'kind':kind,'limit':limit, 'design_quote':quote, 'agency_focus':bool(payload.get('agency_focus',False) and company_type=='Agency'), 'ai_provider':provider}
 
 
 def init(store):

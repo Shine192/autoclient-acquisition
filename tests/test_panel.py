@@ -55,6 +55,17 @@ class PanelTests(unittest.TestCase):
     def test_anonymous_state_is_not_readable(self):
         self.assertEqual(self.request('/api/state',authorized=False)[0],401)
 
+    def test_local_font_keeps_the_private_asset_boundary(self):
+        self.assertEqual(self.request('/geist-latin.woff2',authorized=False)[0],401)
+        # Read bytes directly: the regular helper decodes JSON/text responses.
+        connection=http.client.HTTPConnection('127.0.0.1',self.server.server_port,timeout=3)
+        connection.request('GET','/geist-latin.woff2',headers={'Cookie':self.cookie})
+        response=connection.getresponse();data=response.read();connection.close()
+        self.assertEqual(response.status,200)
+        self.assertEqual(response.getheader('Content-Type'),'font/woff2; charset=utf-8')
+        self.assertEqual(data[:4],b'wOF2')
+        self.assertIn("default-src 'self'",response.getheader('Content-Security-Policy'))
+
     def test_error_center_is_private_and_does_not_fetch_sources_on_get(self):
         from unittest.mock import patch
         self.assertEqual(self.request('/api/error-center',authorized=False)[0],401)

@@ -1,21 +1,18 @@
-# GitHub repository access
+# GitHub access
 
-Repository: https://github.com/Shine192/autoclient-acquisition
+Repository: https://github.com/Shine192/autoclient-acquisition . Local remote URL
+was inspected on November 29, 2026; current account permissions were not queried.
+Transfer on October 20 retained repository ID 1166990339 (historical observation).
+Do not reuse the old pre-transfer branch/state claims as current status.
 
-Transfer verified on 20 October 2026. The stable repository ID remains
-1166990339, and main still points to d556f112ce42788f9c6e17efb7ac8c7400b2b699.
-The connected account is Shine192 with admin and push access.
-No delivery-state branch existed when this transfer was checked.
+Development checkout, production main and encrypted `shine-delivery-state` are
+separate. Production observations and local HEAD are recorded in
+[PROJECT_STATUS.md](PROJECT_STATUS.md). Do not reset the delivery-state branch.
 
-The one-time handover uses your local GitHub CLI login. If that login cannot
-administer Actions and repository secrets, sign in as Shine192 before running
-Prepare-GitHub-Handover.command. Credentials must stay outside source code.
+One-time hosted setup and read-only private monitoring use the owner's existing
+GitHub CLI login; workflows use their scoped GitHub token and separate secrets.
+An external scheduler needs its own restricted Actions-write credential, not
+that CLI token. See [sending](docs/SENDING.md) and [external timer](docs/EXTERNAL-TIMER.md).
 
-Update an existing clone with:
-
-```sh
-git remote set-url origin https://github.com/Shine192/autoclient-acquisition.git
-```
-
-Repository transfer alone does not enable the new sender. Complete the setup
-and hosted inbox test described in README.md before production activation.
+This documentation task leaves Git operations to the owner in GitHub Desktop:
+no staging, commit, push, upload or deployment is authorized.

@@ -11,3 +11,5 @@ local-only/
 *oauth-client*.json
 ledger-key*
 *.enc
+
+.taste-skill/

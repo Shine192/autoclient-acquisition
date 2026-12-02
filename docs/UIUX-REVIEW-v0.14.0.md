@@ -1,3 +1,7 @@
+> Historical release note. Commands, rollout status and test counts below apply
+> to that release only. Use [current status](../PROJECT_STATUS.md),
+> [current workflow](CLIENT-DEVELOPMENT.md) and [current checks](../VALIDATION.md).
+
 # Dashboard usability review — v0.14.0
 
 Reviewed the running v0.13.1 Mac dashboard and implemented improvements in a separate v0.14.0 release. The current white, blue, rounded-card system and transparent Shine logo are retained. Sending rules and authorization are not changed by the UI work.

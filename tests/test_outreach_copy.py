@@ -19,7 +19,7 @@ class OutreachCopyTests(unittest.TestCase):
  def test_selected_price_and_one_interest_question(self):
   for quote,range_text in [('USD 25–30/email','USD 25–30'),('USD 30–35/email','USD 30–35')]:
    result=refreshed_intro(dict(self.lead(),design_quote=quote),{'preferred_name':'Shine'})
-   self.assertIn(range_text,result['body']);self.assertIn(OUTREACH_PORTFOLIO,result['body']);self.assertIn(PORTFOLIO_INTRO,result['body']);self.assertEqual(result['body'].count(PAID_TEST),1)
+   self.assertEqual(result['subject'],'Figma support for client emails');self.assertIn(range_text,result['body']);self.assertIn(OUTREACH_PORTFOLIO,result['body']);self.assertIn(PORTFOLIO_INTRO,result['body']);self.assertEqual(result['body'].count(PAID_TEST),1)
    self.assertNotIn('USD 20',result['body']);self.assertNotIn('overloaded',result['body'])
  def test_followup_adds_scope_without_a_date_or_revenue_promise(self):
   body=followup('Example','Shine',OUTREACH_PORTFOLIO)

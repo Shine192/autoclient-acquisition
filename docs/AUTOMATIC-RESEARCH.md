@@ -1,53 +1,93 @@
-# Shine Mac update — automatic research and drafts
+# Automatic research and drafts
 
-This update removes the need to copy research prompts and JSON between ChatGPT and the agent. It runs on your Mac. Your saved cloud version is unchanged and requires no Cloud billing setup.
+Use the existing Mac dashboard for real work. Setup and isolated development
+commands are in [README](../README.md); the installed launcher/config boundary
+is in [HANDOVER](../HANDOVER.md). No current release ZIP installer is bundled here.
 
-## Install into your existing app
+## Workflow
 
-1. Stop the current app and its worker Terminal windows with **Ctrl+C**. Keep the existing installation folder.
-2. Extract this ZIP. Double-click **Update-Existing-App.command** in the extracted folder. It updates `~/Downloads/autoclient-acquisition/New/shine-acquisition-agent`, backs up changed files, and preserves your settings, Notion connection, Gmail credentials and SQLite sending history. It opens the dashboard only; it does not launch a sending worker.
-3. Close that dashboard Terminal after the update. In your **existing installation folder**, double-click **Configure-Automatic-Research.command**. Paste an OpenAI API key and a Firecrawl API key into its hidden Terminal prompts. Never paste keys into chat. Existing other credentials and AI_MODEL settings are retained.
-4. In your existing folder, double-click **Run-Shine.command**. It loads the keys and starts the workspace and scheduled worker under your existing sending policy. Keep this Terminal running and your Mac awake.
-5. Open **Discovery**, select location, company type and industries, and choose at most **10** candidates. Click **Create discovery session**, then **Search and draft automatically**. Session activity shows progress and saved drafts. Notion sync happens automatically when its configured connection works.
+Create a saved audience session (country/city, company type, relevant industries,
+prospective company or advertised job), then start automatic research. Brands
+require an industry; an agency industry describes its clients and needs evidence.
+Automatic research accepts up to 10 candidates; manual targeting accepts up to 20.
+Fewer matches or an empty result are valid. Research is on demand, not periodic.
 
-## API accounts and cost
+The program searches for official sites, reads permitted pages, extracts sourced
+facts and prepares drafts/Notion review. AI cannot choose an invented recipient
+or approve a record. v0.19 prefers actual official contact/service/project links
+within three page reads instead of assuming every site has /contact and /about.
+Source text and navigation are cached for 24 hours; dispatch has fresh source checks.
 
-ChatGPT Plus and Claude Pro do not include this agent's API usage. OpenAI API credit is separate; begin with the previously discussed $5 manual prepaid credit and disable auto-reload if you want manual top-ups. Do not buy a Firecrawl subscription for this pilot; use the Free allowance. The setup command does not buy credit, subscribe, or contact providers.
+Manual chat/JSON remains a fallback. Import into the matching saved session;
+location/type/industry quotations must occur at their cited official URLs.
+Service suggestions are not evidence of a prospect problem or vacancy. Industry
+ideas and terms are centralized in `acquisition_agent/targeting.py:INDUSTRIES`.
+Missing or unsuitable contacts remain held; no address guessing or private
+person-level enrichment. Import never approves or sends; duplicates stay intact.
 
-The fixed automatic model is **gpt-6-luna**. Its availability in your account is untested. The initial live request checks access; there is no paid model fallback. Listed standard short-context prices checked 2026-10-19: $0.10/M input tokens, $0.50/M output tokens. Confirm rates on https://developers.openai.com/api/docs/pricing before future use. Firecrawl pricing: https://www.firecrawl.dev/pricing .
+## Credentials and bounded usage
 
-Automatic research reserves a conservative allowance before each paid request. Limits across this installation:
+Choose an assistant when creating a discovery session. Its provider is saved
+with that session; changing the form requires a new session. Old sessions retain
+OpenAI as their default. No provider fallback or automatic purchase occurs.
 
-- Up to 10 candidate hosts/postings per session; fewer may qualify.
-- Up to 3 search queries per session, 10 results each, 2 search credits reserved per request.
-- Up to 3 permitted public pages per candidate (30 page attempts). Pages are fetched directly; there is no paid scraping fallback.
-- Up to 1 AI request per candidate, 5,000 output tokens, a bounded input; no automatic paid retries.
-- **$0.50 reserved AI allowance per session; $2 per UTC calendar month; 50 search credits/month.** These are conservative app limits, not recurring charges or provider billing guarantees. They cover only this automatic feature, not other apps or CLI AI commands. Do not delete or reset `state/agent.sqlite3` to regain allowance.
-- Search/page cache lasts 24 hours. Existing companies/jobs are skipped without regenerating drafts. A cached job is still rechecked by the existing dispatch gates before sending.
+| Choice | Access |
+| --- | --- |
+| OpenAI API | `OPENAI_API_KEY`, separate API billing; existing fixed `gpt-6-luna` model |
+| Gemini API | `GEMINI_API_KEY`, fixed `gemini-3.5-flash-lite`; your Google project controls free/paid tier and quota |
+| Manual ChatGPT | Copy prompt → use your chat plan → paste JSON; no model API key |
 
-Session activity reports reserved allowance separately from the token-based cost estimate. Actual provider billing is authoritative. Failed or timed-out requests retain their reservation because they might have been processed. Unknown or unexpectedly high token usage creates a persistent `automatic_billing_hold`; check billing before clearing that flag with technical help.
+Automatic choices also require `FIRECRAWL_API_KEY` for search. Configure only the
+intended installation using its `Configure-Automatic-Research.command`, then
+restart. Hidden Terminal prompts preserve blank fields and save keys in a private
+`.env` (mode 600). Never paste credentials in chat. The research CLI also accepts
+`--provider openai|gemini`; dashboard selections do not affect unrelated legacy
+`--ai` drafting commands.
 
-## Research and sending behavior
+Checked November 29, 2026: [ChatGPT billing and API billing are separate](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+[Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+lists free input/output on the free tier, and USD 0.30 input / 2.50 output per
+million tokens on the standard paid tier. Free-tier content may be used to
+improve Google's products. An API key cannot establish its project's billing
+tier: use a free-tier project for free usage. Account quota/model access has not
+been tested here. Gemini's free tier does not include Google Search grounding;
+this implementation keeps the existing fetched-page evidence and Firecrawl flow.
 
-The app searches, reads permitted sources, extracts observed company facts and published shared business addresses, validates exact evidence quotes, and saves valid drafts. It cannot discover every company or read every website. Blocked pages, inaccessible originals, directory results, unknown facts and missing addresses are held or skipped. Advertised jobs use the original employer posting; portal-only roles still need the appropriate application route.
+Gemini uses the documented [generateContent API](https://aistudio.google.com/api-reference/generate-content),
+JSON output and a header key. Its reservation and usage estimate use the paid-tier
+equivalent even on free projects, counting reasoning tokens. These values are
+allowance estimates, not actual invoices. Unknown/excess usage stops further
+research. Provider errors retain the reservation and never retry or switch to
+OpenAI. Existing OpenAI price constants retain their earlier verification date;
+this update did not revalidate OpenAI model pricing.
 
-AI-supplied source text, recipients and approval fields are discarded. Evidence must match the text the app actually fetched. Generated content can still need editorial review; exact quotes do not prove every sentence of an AI draft. Verify the first pilot's tone, claims, targeting and contact purpose.
+- Up to three search queries, ten results each; two credits reserved per search.
+- Up to three public page attempts and one model request per candidate.
+- 5,000 output tokens and bounded prompt bytes; no automatic paid retries.
+- Conservative reserved AI allowance: USD 0.50/session, USD 2/UTC month;
+  50 reserved search credits/month in this installation.
 
-This feature does **not** approve new prospects, queue emails, change limits, or alter your company-local 9–11am sending rules. Existing already-approved applications may continue under the existing scheduled worker. New records remain drafts/Needs Review until the existing review and sending gates pass. The combined worker waits while a research/import/sync task owns the shared work lock; this can briefly delay sending.
-
-Use **Pause agent** to stop new requests. An in-flight request may finish; saved data and usage remain. Keep your Mac awake with the app running for research and scheduled delivery. Closing the lid or stopping the app suspends this local workflow.
+These application limits do not govern other CLI/model features or guarantee
+provider billing. Timeouts retain reservations; unknown/excess usage sets a
+billing hold. Never reset the SQLite database to regain allowance.
 
 ## Recovery
 
-- Missing key or API credit: configure keys locally, restart the app, then use a session that has not started. No requests run merely because keys are saved.
-- A stopped/interrupted session: inspect Session activity first. Do not reimport or repeatedly click. A started automatic session is never replayed; create a new one deliberately. Existing lead IDs and cached sources prevent overwrite and unnecessary repeat work, but a company that failed before saving may incur another request.
-- Draft rejected: company research is retained when valid. Its review explains the missing evidence. Manual prompts/JSON import remain collapsed as a fallback.
-- Notion failure: drafts stay in SQLite. Use **Sync to Notion** after fixing the connection; no AI redrafting is needed. The updater preserves your database/source IDs.
-- Worker busy: wait for its current feed/sync cycle, then retry. Older workers need to be stopped before the update. Use a single Run-Shine instance.
-- Rollback: stop the app and all workers. Changed code/config files are in `update-backups/<timestamp>` inside your existing installation. Restore those changed files while retaining the current state database and credentials. Never restore an older sending database over new sends.
+Inspect Session activity and [Errors & activity](ERROR-CENTER.md). A started
+session is not replayed. Fix credentials/credit privately and deliberately create
+a fresh session if needed; existing leads and caches reduce duplicate work.
+If a draft is invalid, repair it against saved evidence. If Notion sync fails,
+retry sync of saved local work, not research/import or paid generation.
+Locks prevent overlapping local research and sync. Pause prevents new requests;
+an in-flight request may complete. The Mac must be awake for research/sync;
+hosted delivery is separate and follows [Client development](CLIENT-DEVELOPMENT.md).
 
-## Validation status
+## Connection-check and pilot status
 
-194 offline tests pass, including dashboard HTTP integration, full mocked research-to-draft flow, exact-source validation, suppression/exclusions, duplicate protection, concurrent usage reservations, timeouts, pause, Notion failure, worker locking, updater preservation, and the existing delivery/reply tests. JavaScript syntax check passes.
-
-No live API pilot or external email was sent for this update. Your current installation has Notion configured but is missing OpenAI and Firecrawl API keys. Configure those locally, then start with a small 5–10 candidate pilot before expanding.
+On December 3, saved Firecrawl account access and the intended Notion source
+were verified read-only. OpenAI returned HTTP 401, including after a private key
+replacement was reported. The approved London advertised-job pilot (up to three,
+draft-only) has not started. Fix authentication before creating its research session;
+do not replay a started session or spend search allowance against a known failed key.
+See [OpenAI authentication guidance](https://help.openai.com/en/articles/6882433-incorrect-api-key-provided).
+Gemini access/free quota and research quality were not live-tested by this check.

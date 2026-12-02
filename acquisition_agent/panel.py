@@ -99,6 +99,17 @@ class Panel:
             task_snapshot=task_rows(store)
             busy_snapshot=self.busy.locked() or any(t['status'] in ('Queued','Running') for t in task_snapshot)
             leads = store.leads()
+            from .presentation import record_state
+            from .error_center import cached
+            row_states=cached(store).get('row_states',{})
+            labels={lead['id']:record_state(lead,sending,prefs,exclusions,row_states.get(lead['id'],'')) for lead in leads}
+            for lead in leads:
+                if labels[lead['id']]['ui_status']=='Ready for approval':
+                    try:
+                        _, result=review.evaluate(store,lead,sending,profile,prefs,exclusions)
+                        if result['blockers']:labels[lead['id']]['ui_status']='Needs research'
+                    except (ValueError,KeyError,TypeError):
+                        labels[lead['id']]['ui_status']='Needs research'
             for lead in leads:
                 if lead.get('status') not in TERMINAL:
                     candidate=review.sourced_candidate(lead)
@@ -108,11 +119,11 @@ class Panel:
             readiness=report(store,sending,profile,prefs,exclusions)
             return {'notion_database_url':('https://www.notion.so/30d351899d8d819baac0ce09ca716b32?v=3ff351899d8d819a9141000c112e565b' if prefs.get('notion_leads_source_id')=='30d35189-9d8d-810b-ab15-000b34956275' else None), 'worker_running':scheduled_worker_running(self.state),'readiness':readiness,'version':__version__, 'paused':store.paused(), 'csrf':self.csrf,
                     'target_sessions':targeting.sessions(store)[:5], 'automatic':__import__(__package__+'.automatic',fromlist=['usage']).usage(store), 'industries':targeting.INDUSTRIES,
-                    'setup':{'gmail_token_present':(self.state/'credentials/gmail-token.json').exists(), 'notion_key_present':bool(os.getenv('NOTION_TOKEN')), 'openai_key_present':bool(os.getenv('OPENAI_API_KEY')), 'search_key_present':bool(os.getenv('FIRECRAWL_API_KEY')), 'ai_key_present':bool(os.getenv('OPENAI_API_KEY') or (os.getenv('AI_MODEL') and os.getenv('ANTHROPIC_API_KEY')))},
+                    'setup':{'gmail_token_present':(self.state/'credentials/gmail-token.json').exists(), 'notion_key_present':bool(os.getenv('NOTION_TOKEN')), 'openai_key_present':bool(os.getenv('OPENAI_API_KEY')), 'gemini_key_present':bool(os.getenv('GEMINI_API_KEY')), 'search_key_present':bool(os.getenv('FIRECRAWL_API_KEY')), 'ai_key_present':bool(os.getenv('OPENAI_API_KEY') or os.getenv('GEMINI_API_KEY') or (os.getenv('AI_MODEL') and os.getenv('ANTHROPIC_API_KEY')))},
                     'profile':{k:profile.get(k) for k in ('preferred_name','sender_email','portfolio_url','location','availability','email_signature')},
                     'preferences':{k:prefs.get(k) for k in ('title_keywords','required_skills_any','countries','weekly_capacity_hours','max_post_age_days','design_rate_usd')},
                     'sending':{k:sending.get(k) for k in ('mode','daily_limit','minimum_fit_score','timezone','send_hours','follow_ups_enabled','schedule_basis','send_weekdays','minimum_interval_seconds','campaign_required')},
-                    'leads':[{k:lead.get(k) for k in ('id','company','title','kind','status','country','score','email','url','website','discovered_at','notion_page_id','reasons','is_demo','location_city','industry','type')} | {'has_draft':bool(lead.get('draft')),'session_id':(lead.get('target_session') or {}).get('id')} for lead in leads],
+                    'leads':[{k:lead.get(k) for k in ('id','company','title','kind','status','country','score','email','url','website','discovered_at','notion_page_id','reasons','is_demo','location_city','industry','type')} | {**labels[lead['id']], 'email_subject':(lead.get('draft') or {}).get('subject',''), 'has_draft':bool(lead.get('draft')),'session_id':(lead.get('target_session') or {}).get('id')} for lead in leads],
                     'campaign':campaigns.active(store),
                     'outbox':[{k:item[k] for k in ('id','lead_id','stage','mode','state','recipient','error','due_at','sent_at')} for item in outbox],
                     'tasks':task_snapshot, 'busy':busy_snapshot,
@@ -135,7 +146,7 @@ class Panel:
             if not os.getenv('NOTION_TOKEN'):readiness['blockers'].append('Connect Notion in this local app before approving.')
             if setup_issue:readiness['blockers'].append(setup_issue)
             readiness['can_approve']=not readiness['blockers']
-            return {k:lead.get(k) for k in ('id','company','title','kind','status','country','url','email','reasons','source_documents','source_text','draft','draft_error','research_warning','remote_eligibility','notion_page_id','rate_per_email','currency','hours_per_week')} | {'prompt':draft_prompt(lead,profile,prefs), 'offer':delivery.recommend(lead,sending), 'review':readiness}
+            return {k:lead.get(k) for k in ('id','company','title','kind','status','country','url','email','reasons','source_documents','source_text','draft','draft_error','research_warning','remote_eligibility','notion_page_id','rate_per_email','currency','hours_per_week','website','followup_draft')} | {'prompt':draft_prompt(lead,profile,prefs), 'offer':delivery.recommend(lead,sending), 'review':readiness}
         finally:
             store.db.close()
 
@@ -324,7 +335,7 @@ def make_server(panel, port=0):
         def log_message(self,*args):
             pass  # Bootstrap URL/cookies must never be logged.
         def reply(self,code,body,media='application/json',headers=None):
-            raw=(json.dumps(body,ensure_ascii=False) if media=='application/json' else body).encode('utf-8')
+            raw=body if isinstance(body,bytes) else (json.dumps(body,ensure_ascii=False) if media=='application/json' else body).encode('utf-8')
             self.send_response(code)
             self.send_header('Content-Type',media+'; charset=utf-8')
             self.send_header('Content-Length',str(len(raw)))
@@ -353,6 +364,7 @@ def make_server(panel, port=0):
                 if parts.path=='/api/client-workflow':return self.reply(200,panel.client_workflow())
                 if parts.path=='/api/state':return self.reply(200,panel.snapshot())
                 if parts.path=='/api/lead':return self.reply(200,panel.detail(parse_qs(parts.query).get('id',[''])[0]))
+                if parts.path=='/geist-latin.woff2':return self.reply(200,(ASSETS/'geist-latin.woff2').read_bytes(),'font/woff2')
                 assets={'/errors.js':('errors.js','text/javascript'),'/workflow.js':('workflow.js','text/javascript'),'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}
                 if parts.path in assets:
                     name,media=assets[parts.path];return self.reply(200,(ASSETS/name).read_text(),media)

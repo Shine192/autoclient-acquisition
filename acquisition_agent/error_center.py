@@ -62,11 +62,13 @@ def refresh(store,prefs,notion=None,reader=cloud_read,clock=time.time):
     if notion is not None:
         try:
             pages=[]
+            row_states={}
             for page in notion.query(prefs['notion_leads_source_id']):
                 pages.append(page)
                 if len(pages)>1000:raise ValueError('Monitoring read limit reached; records are preserved')
             for page in pages:
                 p=page['properties'];key=text_value(p.get('Deduplication Key',{})) or page['id']
+                row_states[key]=text_value(p.get('Delivery State',{}))
                 name=''.join(x.get('plain_text',x.get('text',{}).get('content','')) for x in p.get('Name',{}).get('title',[]))
                 names[incidents.scope_id(key)]=name[:160]
                 status=(p.get('STATUS',{}).get('status') or p.get('STATUS',{}).get('select') or {}).get('name')
@@ -83,6 +85,7 @@ def refresh(store,prefs,notion=None,reader=cloud_read,clock=time.time):
                     normal_stop=status in ('Closed','Do Not Contact','Rejected','Replied','Interview','Won') or bool(text_value(p.get('Reply Status',{})).strip())
                     problem=[note] if note.startswith(('Held:','Failed:')) and not normal_stop else []
                     events=incidents.observe(events,'notion','followup',key+'-'+str(stage),problem,observation=observed,page_id=page['id'],at=now)
+            value['row_states']=row_states
             value['notion']={'state':'connected','checked_at':now,'records_checked':len(pages)}
             events=incidents.observe(events,'monitor','monitoring','notion',[],at=now)
         except Exception as exc:

@@ -1,3 +1,7 @@
+> Historical release note. Commands, rollout status and test counts below apply
+> to that release only. Use [current status](../PROJECT_STATUS.md),
+> [current workflow](CLIENT-DEVELOPMENT.md) and [current checks](../VALIDATION.md).
+
 # Shine Acquisition v0.8.0 — UI and usability update
 
 This update helps Shine find a suitable company, assess the evidence, and edit an introduction with fewer decisions on each screen. It preserves the installed Python backend and delivery rules; the backend files were compared byte-for-byte with the installed v0.7.0 files, excluding the version marker.

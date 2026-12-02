@@ -8,7 +8,7 @@ from pathlib import Path
 def save_keys(root, values):
     path=Path(root)/'.env'
     if path.is_symlink():raise ValueError('Use a regular .env file, not a symlink')
-    allowed={'OPENAI_API_KEY','FIRECRAWL_API_KEY'}
+    allowed={'OPENAI_API_KEY','GEMINI_API_KEY','FIRECRAWL_API_KEY'}
     if not values or not set(values)<=allowed:raise ValueError('Unsupported credential field')
     for value in values.values():
         if not isinstance(value,str) or not value or any(c.isspace() or c in "\"'" or ord(c)<32 for c in value):
@@ -29,9 +29,10 @@ def main():
     print('Automatic research setup — keys are hidden while you paste.')
     print('OpenAI API billing is separate from ChatGPT Plus. Use manual prepaid credit and disable auto-reload if you want manual top-ups.')
     print('Use Firecrawl Free. This tool never purchases credit or subscriptions.')
+    print('Gemini uses gemini-3.5-flash-lite. For free usage, use a free-tier Google AI Studio project; a key alone does not prove the billing tier. Free-tier content may be used to improve Google products.')
     print('Leave a field blank to keep its existing value. Never paste keys into chat.')
     values={}
-    for name in ('OPENAI_API_KEY','FIRECRAWL_API_KEY'):
+    for name in ('OPENAI_API_KEY','GEMINI_API_KEY','FIRECRAWL_API_KEY'):
         value=getpass.getpass(name+': ').strip()
         if value:values[name]=value
     if values:save_keys(root,values)

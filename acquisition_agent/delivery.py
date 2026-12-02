@@ -177,6 +177,8 @@ def remote_lead(store, notion, lead, persist=True, page=None):
     lead['company_time_zone_source'] = p.get('Company Time Zone Source', {}).get('url') or ''
     remote_status = (p.get('STATUS', {}).get('status') or {}).get('name', '')
     lead['notion_status'] = remote_status
+    lead['delivery_state'] = field(p,'Delivery State')
+    lead['followup_draft'] = field(p,'Follow-up 1 Draft')
     lead['status'] = remote_status
     lead['approved'] = p.get('Approved', {}).get('checkbox', False)
     if page.get('_outreach_original') and remote_status == 'Ready':
@@ -194,6 +196,8 @@ def remote_lead(store, notion, lead, persist=True, page=None):
     lead['design_quote'] = (p.get('Design Quote', {}).get('select') or {}).get('name') or None
     lead['portfolio_url'] = p.get('Portfolio Link',{}).get('url') or None
     lead['contact_review_notes'] = field(p, 'Contact Source Notes')
+    lead['manual_contact_source_url'] = p.get('Contact Source URL',{}).get('url') or ''
+    lead['manual_contact_quote'] = lead['contact_review_notes']
     lead['draft'] = {**lead.get('draft', {}), 'subject': field(p, 'email SUBJECT'), 'body': field(p, 'email body')}
     lead['scheduled_time'] = (p.get('Scheduled Time', {}).get('date') or {}).get('start')
     if remote_status == 'Approve':

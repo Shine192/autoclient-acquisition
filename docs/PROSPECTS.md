@@ -1,6 +1,10 @@
+> Historical starter research from October 18, 2026. Contacts, status and fit
+> below were not refreshed in this documentation review. Use current Notion
+> records and [PROJECT_STATUS](../PROJECT_STATUS.md), not this list, for operations.
+
 # Researched cold-outreach starter prospects
 
-Checked 18 October 2026 using official service/contact pages. These are prospective agency collaborators, not verified vacancies. Freelance hiring, budget, availability and Thailand-based contractor arrangements remain unconfirmed. Public business inboxes are published contact channels, not confirmed recruiting inboxes or verified deliverable addresses. No outreach has been sent.
+Checked 18 October 2026 using official service/contact pages. These are prospective agency collaborators, not verified vacancies. Freelance hiring, budget, availability and Thailand-based contractor arrangements remain unconfirmed. Public business inboxes are published contact channels, not confirmed recruiting inboxes or verified deliverable addresses. No outreach was sent by that starter research task.
 
 | Agency | Target office/market | Published shared inbox | Contact source |
 | --- | --- | --- | --- |

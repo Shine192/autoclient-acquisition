@@ -20,7 +20,7 @@ and mobile layouts. Scope and timing are agreed before starting. Klaviyo buildin
 is separately quoted. Do not promise availability or unverified performance.
 
 Introduce the website with “You can review my recent work and learn more about
-my services here: [View my portfolio](the selected portfolio URL).”
+my services here: [View my portfolio](https://shine-email-studio.htooaungshine789.chatgpt.site).”
 Close with “If this fits your needs, feel free to reply and we can discuss a
 small paid test email, with no commitment to ongoing work.” Use this as the
 single invitation in both the main email and follow-up. Selected quotes remain separate
@@ -92,3 +92,23 @@ and recommend SPF, DKIM and DMARC. They also emphasize accurate subjects,
 visible links, consistent sending and reputation. Bulk requirements differ.
 Authentication and inbox placement for this installation have not been tested
 by this writing/research update; DNS and sender identities are not modified.
+
+## Subject strategy — November 29, 2026
+
+Use a brief, descriptive subject that matches the offer and sourced reason for
+contact. Aim for 3–6 words, usually under 50 characters; 60 is a practical upper
+aim, not a hard sending rule. Front-load the service: “Figma support for client
+emails” or “Freelance email design support.” Mention Klaviyo only when relevant.
+A posted job's requested subject format takes precedence. Avoid vague “Quick
+question,” fake Re:/Fwd:, urgency, emojis, all caps and unverified outcomes.
+A real follow-up keeps the existing thread; it does not fabricate a reply prefix.
+The draft editor shows word/character counts and a shortening hint.
+
+[Mailchimp's subject guidance](https://mailchimp.com/help/best-practices-for-email-subject-lines/)
+supports descriptive language, brevity and audience-specific testing. Its data
+concerns marketing subscribers, so it does not establish cold-email uplift here.
+[Google's sender guidance](https://support.google.com/a/answer/81126) supports
+accurate headers and subjects. Test one subject approach across comparable new
+prospects using positive human replies and paid tests; never duplicate a company
+for a test. This update changes shared guidance for future drafts, not already
+approved/sent messages or existing live Notion entries.

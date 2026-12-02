@@ -7,15 +7,17 @@ from unittest.mock import Mock
 import test_review
 from acquisition_agent import delivery as d, campaigns
 from acquisition_agent.notion_review import prepare
-from acquisition_agent.providers import rich
+from acquisition_agent.providers import rich,lead_properties,research_notes,text_value
 from acquisition_agent.core import write_json
 
 
 class FakeNotion:
     def __init__(self, lead):
-        self.props = {'STATUS': {'status': {'name': 'Draft'}}, 'EMAIL': {'email': ''},
+        self.props = {**lead_properties(dict(lead,score=lead.get('score',0))),'STATUS': {'status': {'name': 'Draft'}}, 'EMAIL': {'email': ''},
                       'email SUBJECT': {'type': 'rich_text', 'rich_text': rich(lead['draft']['subject'])},
                       'email body': {'type': 'rich_text', 'rich_text': rich(lead['draft']['body'])}}
+        for prop in self.props.values():
+            if 'rich_text' in prop:prop.setdefault('type','rich_text')
         self.writes = []
         self.fail_patch = False
 
@@ -75,6 +77,28 @@ class NotionReviewTests(unittest.TestCase):
         self.assertEqual(lead['email'],'office@paper.example')
         self.assertEqual(d.rows(self.store),[])
         self.gmail.send.assert_not_called()
+
+    def test_newer_remote_research_and_selected_source_survive_stale_local_sync(self):
+        import json
+        notes=json.loads(text_value(self.n.props['Research Notes']))
+        notes['source_documents'].append({'url':'https://paper.example/contact','text':'General business enquiries: owner@paper.example'})
+        raw=json.dumps(dict(notes,owner_note='Keep this unique repair note'),indent=2)
+        self.n.props['Research Notes']={'type':'rich_text','rich_text':rich(raw)}
+        self.n.props['Contact Source URL']={'url':'https://paper.example/contact'}
+        self.n.props['EMAIL']={'email':'owner@paper.example'}
+        self.n.props['Contact Source Notes']={'type':'rich_text','rich_text':rich('General business enquiries: owner@paper.example')}
+        self.n.status('Needs Review')
+        current=self.prepare()
+        self.assertEqual(text_value(self.n.props['Research Notes']),raw)
+        self.assertEqual(self.n.props['Contact Source URL']['url'],'https://paper.example/contact')
+        self.assertTrue(any('owner@paper.example' in d['text'] for d in current['source_documents']))
+        self.assertEqual(self.n.props['STATUS']['status']['name'],'Needs Review')
+        self.assertFalse(any('Research Notes' in p for p in self.n.writes))
+
+    def test_invalid_remote_research_is_preserved_without_any_patch(self):
+        self.n.props['Research Notes']={'type':'rich_text','rich_text':rich('Broken JSON kept for repair')}
+        with self.assertRaisesRegex(ValueError,'preserved'):self.prepare()
+        self.assertFalse(self.n.writes)
 
     def test_review_summary_explains_relevance_without_claiming_buyer_intent(self):
         from acquisition_agent.providers import text_value

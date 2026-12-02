@@ -26,8 +26,8 @@ prove a fix. Old task imports are processed once and in time order, so a past
 failure cannot reopen after a successful retry. Local and hosted histories each
 retain up to 200 recent incidents, prioritizing unresolved issues.
 
-History begins with this release. Current visible Notion failures and recent
-local tasks can be imported; missing historical events cannot be reconstructed.
+History begins with the v0.18 release (November 27, 2026). Current visible Notion
+failures and recent local tasks can be imported; missing historical events cannot be reconstructed.
 Waiting for company-local sending hours, spacing, or the daily ceiling is normal
 waiting, not a bug. Replies and opt-outs stopping follow-ups are expected controls.
 
@@ -49,3 +49,36 @@ Unknown send outcomes require reconciliation of the original attempt. A failed
 Notion receipt sync requires retrying that sync, not resending the email. Source,
 recipient, duplicate, suppression, price, approval and follow-up checks remain
 unchanged. Logging does not supply approval or unlock a held record.
+
+## Blocked-record audit — November 30
+
+A later live read found ten blocked approved rows and ten distinct raw messages,
+mostly repeated across four causes: selected-contact verification, missing or
+mismatched targeting research, personalization proof, and fit below 49. Three
+zero-score messages follow failed targeting evidence; they are not three extra
+research tasks. Three legacy rows lack stored research context. The historical
+“Cloud campaign requires…” wording is misleading in individual-approval mode;
+it does not mean a new campaign must be started.
+
+Local `approval_checks.display_issues` deduplicates explanations, groups targeting
+repairs by location/type/industry and omits a cascading zero-fit display line when
+the failed research already explains it. Independent below-minimum fit remains
+visible. `gate_errors` and raw Notion Error retain all actual conditions. No
+recipient, qualification, reply, suppression or history gate was removed.
+
+The later read also found two previously repaired contact records back at Approve
+with missing source evidence, and a displayed score had reverted. This proves
+repairs did not remain visible, not who changed the records. A reproduced Mac
+preparation defect can cause research loss: `notion_review.prepare` used an older
+local seed and wrote Research Notes/source URL back after reading only remote
+message/approval fields. The local correction imports complete current Notion
+research, preserves its raw JSON and unique notes, retains the selected source
+URL even when it is not yet verified, and holds unreadable research without a
+PATCH. Retaining a selected URL alone never verifies its recipient.
+
+These corrections are included in **v0.21**. Current publication and Mac
+installation evidence is in [project status](../PROJECT_STATUS.md); hosted
+publication alone does not update the Mac.
+Do not repeatedly overwrite live repairs while the stale writer is still active.
+Use [manual-contact instructions](ORIGINAL-OUTREACH.md) and repair real evidence,
+then review again after the corrected runtime is installed/published.

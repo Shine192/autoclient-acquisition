@@ -1,3 +1,7 @@
+> Historical release note. Commands, rollout status and test counts below apply
+> to that release only. Use [current status](../PROJECT_STATUS.md),
+> [current workflow](CLIENT-DEVELOPMENT.md) and [current checks](../VALIDATION.md).
+
 # Individually approved follow-ups — 20 November 2026
 
 Full local suite: 443 tests, including 11 new follow-up regressions. Provider and

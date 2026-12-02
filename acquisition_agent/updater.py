@@ -37,12 +37,12 @@ def install(source,target):
         stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
         backup=target/'update-backups'/stamp;backup.mkdir(parents=True,mode=0o700)
         # Snapshot only files this installer can change. Never copy mailbox tokens.
-        for name in ('acquisition_agent','tests','docs','examples','Start-Agent.command','Run-Shine.command','Configure-Automatic-Research.command','README.md','Connect-Outreach.command','config/notion_connection.json','config/discovery.json','config/preferences.json','config/sending.json','config/profile.json','state/sending-approval.json'):
+        for name in ('acquisition_agent','hosted_sender','tests','docs','examples','Start-Agent.command','Run-Shine.command','Configure-Automatic-Research.command','README.md','Connect-Outreach.command','config/notion_connection.json','config/discovery.json','config/preferences.json','config/sending.json','config/profile.json','state/sending-approval.json'):
             path=target/name
             if path.is_dir():shutil.copytree(path,backup/name,ignore=shutil.ignore_patterns('__pycache__'))
             elif path.exists():
                 (backup/name).parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,backup/name)
-        for name in ('acquisition_agent','tests','docs','examples'):
+        for name in ('acquisition_agent','hosted_sender','tests','docs','examples'):
             shutil.copytree(source/name,target/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
         for name in ('Start-Agent.command','Run-Shine.command','Configure-Automatic-Research.command','Connect-Outreach.command','README.md'):
             if (source/name).exists():shutil.copy2(source/name,target/name)

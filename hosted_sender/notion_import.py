@@ -23,6 +23,8 @@ def read_lead(page,preferences):
           'status':(p.get('STATUS',{}).get('status') or {}).get('name','Needs Review'),
           'email':p.get('EMAIL',{}).get('email') or '',
           'contact_source_url':p.get('Contact Source URL',{}).get('url') or '',
+          'manual_contact_source_url':p.get('Contact Source URL',{}).get('url') or '',
+          'manual_contact_quote':value(p,'Contact Source Notes'),
           'remote_eligibility':(p.get('Remote Eligibility',{}).get('select') or {}).get('name','Unknown'),
           'rate_per_email':p.get('Rate Per Email',{}).get('number'),
           'design_quote':(p.get('Design Quote',{}).get('select') or {}).get('name') or None,

@@ -1,13 +1,70 @@
-# Daily workspace — v0.11.0
+# Acquisition workspace UI
 
-Use Run-Shine.command in the installed app to open the dashboard and configured scheduled worker. Existing policy and mode determine whether it can send. Keep that Terminal open; stop it with Ctrl+C. Use Start-Agent.command option 10 if you want only the review panel.
+Source **v0.21.0**, December 3, 2026. Installation/release observations are in
+[project status](../PROJECT_STATUS.md). Use [README](../README.md)
+for an isolated development server and [Operations](OPERATIONS.md) for real work.
 
-Discovery still uses manual ChatGPT handoff: select an audience, create/copy the prompt, research with web search, then paste/import the matching response. Imported research is untrusted data. Invalid drafts are withheld while eligible company research is preserved.
+## Interface
 
-Open a company review to see a single summary of recipient, sources, fit, timezone and delivery window. One explicit Approve & schedule action records your review in the existing Notion fields and sets Ready. Source/fit/contact problems stay listed together; sender setup is shown separately. The app never treats a published email as automatic consent for a pitch.
+- Overview defaults to Ready for approval and exposes company email, website,
+  subject and review. The dialog puts main email and one follow-up before optional
+  evidence and offer scope. Screening totals and diagnostics are collapsed.
+- Incomplete drafts appear under Needs research. Ready for approval uses local
+  review gates; it does not authorize mail or prove a current hosted dispatch result.
+- Saved/last refreshed `Approved but blocked:` records are hidden by default.
+  Show hidden records needing correction restores them without changing status,
+  deleting records or bypassing gates. The same checkbox reveals blocked local
+  outbox attempts. Cached state can lag Notion until a successful refresh.
+- Waiting is labeled Scheduled, held rows Needs correction, incomplete research
+  Needs research, and replied/excluded rows Stopped. Connection failures remain
+  in Errors & activity. Review shows one primary reason with other checks expandable.
+- Find clients defaults to Agency. Current market shortcuts fill the existing
+  audience controls. Agency/offer guidance, optional client industries, local
+  campaign options and technical research allowances use progressive disclosure.
+  Brands still need an industry. Manual JSON and saved-session flows remain.
+- Delivery distinguishes local sync/campaign controls from the hosted Notion
+  sender. Local campaign controls remain available inside a disclosure.
+- Client results retains actual outcomes and legacy follow-up controls. Prepared
+  main/follow-up sequences use one Notion approval; legacy rules stay explicit.
+- Errors & activity puts incident explanations ahead of optional connection
+  history. Mobile filters disclose additional selectors while search stays visible.
+- Settings retains the existing validated preference and connection controls.
 
-A saved edited draft syncs automatically when Notion is connected; failed sync leaves the local draft intact and blocked from approval until synced. Reopen the review after editing. Approval rejects stale records, contacted/closed/suppressed leads and prior attempted/uncertain deliveries. No immediate email-send or global-auto-enable endpoint is added.
+## Navigation and accessibility
 
-Notion review edits are refreshed when you open a company. Credentials are never returned to the browser. The loopback session uses a private cookie and CSRF/origin/host checks. Preview-UI.html uses sample data only and cannot approve or send real outreach.
+Below 960px, the sidebar becomes a drawer. Opening it makes the background inert,
+contains Tab focus, and supports Escape/backdrop/close actions with focus return.
+Views have URL fragments and browser back/forward support. Hidden views and closed
+mobile navigation cannot take focus. The existing skip link, live notices, modal
+unsaved-edit protection and final Notion approval boundary remain.
 
-Gmail/Notion connection presence is not a guarantee of healthy network access. The sender checks its policy and Gmail inbox before eligible sends. Current readiness is authoritative; historical setup notes may describe resolved connection problems.
+Below 768px, opportunity rows become labeled cards instead of a wide table;
+search remains visible and secondary filters disclose. Controls use 44px targets,
+visible focus rings, consistent labels and reduced-motion/forced-color support.
+These provisions are not a complete screen-reader or WCAG conformance audit.
+
+## Visual system and scope
+
+The requested taste skill informed the neutral surfaces, existing blue/cyan
+identity, Geist typography, aligned content edges and short hover/press responses.
+Its full-screen marketing hero, scroll moments, photos, shaders and fictional
+contact rules do not fit this authenticated operational dashboard; they were not
+added. Preserve the actual data and controls rather than forcing marketing layout.
+
+Geist Latin variable font is self-hosted (29,288 bytes) with its SIL Open Font
+License in `acquisition_agent/panel_assets/FONT-LICENSE.txt`. Font data is served
+through one authenticated asset route. The existing CSP stays self-only; no
+runtime external font request or tracking is added. Font provenance:
+[Google Fonts](https://github.com/google/fonts/tree/main/ofl/geist).
+
+The visual refresh preserves sender and sequence controls. The accompanying
+research update adds provider selection and sets the sample minimum fit to 49;
+see [automatic research](AUTOMATIC-RESEARCH.md) and [project status](../PROJECT_STATUS.md). “Pause Mac agent” describes local research/sync, not a global hosted
+pause. The new wording does not itself pause or activate either sender.
+
+## Verification
+
+See [VALIDATION](../VALIDATION.md) for current tests, responsive screenshots,
+skill checker results and remaining limits. QA uses isolated fictional records,
+not the owner's private database or real client outcomes. Design-tool profiles,
+bootstrap URLs and screenshots remain ignored under `.taste-skill/` / `local-only/`.

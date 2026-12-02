@@ -1,78 +1,60 @@
-# Connect your original Outreach Management System
+# Original Notion database
 
-This update keeps your current Mac installation, credentials, SQLite history,
-queues, campaigns and existing Notion links. The cloud version remains saved.
-New research can use your original database. Existing contacts are not imported
-as new applications, reapproved, overwritten, or automatically contacted.
+Use the existing Outreach Management System. Database/source IDs and canonical
+field aliases are documented once in [HANDOVER](../HANDOVER.md) and implemented
+in `acquisition_agent/notion_compat.py`. Do not create a second tracker or write
+to duplicate legacy columns.
 
-## Install once
+The installed worker needs its own Notion integration token and access; a chat's
+connected Notion account does not give that token to Python. If permission fails,
+share the original database with the same existing integration using Notion's
+Connections controls. Do not make the database public or paste credentials in chat.
+Inspect `connect_outreach.py` / `rebind_outreach.py` before changing a destination;
+they are migration tools, not daily research or approval controls.
 
-1. In your running Shine Terminal window, press Control+C to stop the dashboard
-   and worker. Leave the original project folder where it is.
-2. Double-click Install-Shine-v0.17.0.command in this extracted update. It
-   already targets your current folder:
-   ~/Downloads/autoclient-acquisition/New/shine-acquisition-agent
-   Use Install-Update.command only if your existing installation moved.
-3. The installer verifies that the Mac's Notion connection can read your
-   original database before switching future research there. If it says
-   "connection pending", your old connection is unchanged.
-4. If access is missing, open the original Outreach Management System in Notion.
-   Use the page's three-dot menu → Connections → Add connections, and choose
-   the same Shine Job Acquisition Agent integration used by this Mac. Confirm
-   the Notion access prompt yourself. This shares that database with the agent;
-   it does not grant public access. Do not create or paste a new API key here.
-5. Double-click Connect-Outreach.command **inside the original installation**
-   if the connection was pending. It verifies access, field types and history;
-   success says `"connected": true`. It changes the research destination only.
-6. Open Run-Shine.command inside that original installation.
+On first sync the app creates its owned row; subsequent sync preserves remote
+message edits. Duplicate checks preserve existing company/recipient history.
+Research Notes must remain complete JSON with exact evidence URLs/quotations.
+Read back through the hosted parser after repairs. A draft, checkbox or summary
+cannot authorize mail: actual STATUS=Approve is the final message decision.
+See [Client development](CLIENT-DEVELOPMENT.md) and [Operations](OPERATIONS.md).
 
-## Each session
+## Manually selected contact addresses
 
-Fill the dashboard form → research and draft → open Notion → review the
-recipient, source, Research Check, subject and body → set STATUS to Approve.
-The running Mac worker queues eligible messages for weekdays 08:00–11:00 in
-the verified company timezone, up to your campaign target and maximum 50/day.
-Keep the Mac awake and the Shine Terminal running. Follow-ups remain governed
-by your current configuration; this update does not enable them or create a
-campaign. Old STATUS=Ready is not new approval in this database.
+The local contact correction accepts a named business contact, `admin` inbox or
+company Gmail address for Cold Outreach when all of these agree:
 
-Notion views: All contacts, Review & approve, Approved & scheduled,
-Needs information, and Sent & replies. A clean Review & approve view can be
-empty until new research has passed its checks. Existing manual contacts remain
-in All contacts. Extra review checkboxes are hidden from the main workflow.
+1. `EMAIL`: the exact selected address; the system never substitutes another.
+2. `Contact Source URL`: the exact HTTPS page on the official company website.
+3. `Contact Source Notes`: paste a continuous exact contact quotation, 12–400
+   characters, including the email and its general/business contact context.
+4. Review the contact purpose and both emails, then use actual `STATUS=Approve`.
 
-Matching an existing website or email holds a new result. The error identifies
-the existing Notion page. This protects sent history and manual drafts; resolve
-possible duplicates before proceeding. A failed history query stops sending.
-Changing a queued email requires a new approval. Unknown delivery is never
-blindly retried. Do Not Contact, replies, bounces and opt-outs stop later sends.
+If the saved page lacks that quotation, the hosted review may read that one
+explicit official URL through the existing robots/public-network reader. Failure,
+a missing quote/address, a foreign URL or a restricted press/support/HR route
+keeps the record held. This adds no guessed contacts and grants no approval.
+Posted jobs keep their existing application route rules. Current public text is
+checked again before sending. A public address is not proof of purchasing intent.
 
-## Checks completed / still needed
+`manual_contact.py` implements this correction; `worker.py` uses it only for an
+approved Notion row. `delivery.py` and `notion_import.py` read the actual source
+URL and quotation fields. The correction is included in v0.21; see
+[project status](../PROJECT_STATUS.md) for installation and publication evidence. Evidence edits change the
+reviewed sequence: repair first, then review and approve again. Never clear a
+blocked state by hand; the next successful sender review updates it.
 
-- Original Notion structure and views updated; 22 existing rows and 12 Sent
-  records preserved, with all original property values unchanged.
-- Legacy GitHub AutoClient Outreach workflow displayed Disabled on 2026-10-20.
-  Leave that workflow disabled while this Mac sender is used.
-- Offline tests cover the real field adapter, single Notion approval, timing,
-  sent-date updates, edited-message reapproval, unavailable history, legacy
-  duplicates, retries, and preserved credentials/queue/settings.
-- After the owner enabled access, the Mac token successfully read the original
-  database and all 22 records. A live create/read check passed using a recipient-
-  free Do Not Contact test record, which was then archived.
-  Installation, the first real research sync and an original-database self-inbox
-  send still need verification. No production email was sent in this migration.
+The local Mac-preparation correction described in [Errors & activity](ERROR-CENTER.md)
+also prevents older local research from clearing newer Notion repairs. That fix
+needs the separate Mac runtime update; changing only the sender cannot protect
+against an old Mac process writing stale evidence back.
 
-## Recovery
+## Simplified views
 
-The installer keeps a timestamped update-backups folder inside your original
-installation. It never resets state/agent.sqlite3 or replaces credentials.
-The connection step backs up preferences, its connection file and any existing
-policy approval separately. To roll back: stop Shine, restore code/config from
-that backup, keep the current state directory and credentials, then run
-sending-plan to check approval. Never restore an old SQLite history over newer
-sends or launch two installations using separate copies of history.
-
-If an error says policy approval is stale, inspect sending-plan and approve
-that exact plan through the existing workflow. This update carries only an
-already valid, live-tested approval when just the requested database destination
-changes. It never authorizes an unapproved or changed sending policy.
+The December 3 primary views show NAME, EMAIL, WEBSITE, SUBJECT, BODY,
+Follow-up 1 Draft and STATUS. All contacts and Approved & delivery require
+Error empty while preserving their earlier filters; this hides correction rows
+without deleting them. Ready for your approval retains its research-ready and
+49 minimum checks. The incomplete-record view is named **3 · Needs research**;
+its filter is preserved. Use that view or adjust a view filter to inspect held
+records. Visibility does not change eligibility, approval or delivery history.
