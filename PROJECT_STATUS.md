@@ -6,9 +6,12 @@ overriding the earlier local-files-only restriction for this release.
 
 ## Release and checks
 
-The Mac update was installed with minimum **49 inclusive** and draft-only local
-delivery preserved. Final release work is tracked in [PR #24](https://github.com/Shine192/autoclient-acquisition/pull/24);
-its GitHub state is authoritative for publication/merge. Starting baseline was
+The final Mac update was installed with minimum **49 inclusive** and draft-only
+local delivery preserved. Hash verification confirmed seven protected files,
+including credentials, policy and SQLite history, were unchanged; UI and shared
+parser files match the source. [PR #24](https://github.com/Shine192/autoclient-acquisition/pull/24) is **merged**,
+merge commit `4ce52cf89683dc757bd3698b9b8236f51c21ff59`. GitHub CI did not
+start for the branch or merged commit at the release check; no CI pass is claimed. Starting baseline was
 `a9abe063` on `feature/evidence-outreach-20261127`; production main was `bd2db5e6`
 (v0.19) before this release. See [VALIDATION](VALIDATION.md) for actual checks.
 No direct mail send was invoked by this work. Normal hosted delivery remains
@@ -50,7 +53,10 @@ subject to exact Notion approval, current eligibility and configured windows.
 
 Read-only checks verified saved Firecrawl account and Notion source access.
 OpenAI returned **HTTP 401**, including after the owner reported replacing the
-key. The private installed `.env` contains one key entry; no key was exposed.
+key. The private installed `.env` contains one key entry; no key was exposed. Its
+modification date remained October 21 after the reported replacements, suggesting
+setup ran elsewhere or did not finish saving. The owner was given the exact
+installed setup path and asked to wait for Setup finished before another check.
 The approved **up-to-three advertised freelance email-design jobs in London**
 pilot has **not run**. No paid draft generation or research run was started.
 Replace the installed key privately, recheck authentication, then run that

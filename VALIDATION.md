@@ -21,16 +21,18 @@
 - Authorized Notion view changes were read back: primary fields reordered, Error
   empty added to All contacts and Approved & delivery, incomplete view renamed
   Needs research with filter preserved. No records were deleted.
-- Mac v0.21 installation verified minimum49 and draft-only. Final files and
-  shared parser are reinstalled after release checks, preserving private state.
-- Release authorization explicitly covers installation, publication and merging
-  PR #24; current GitHub state is available at the PR link in PROJECT_STATUS.md.
+- Final Mac v0.21 installation verified minimum49 and draft-only. UI/shared
+  parser bytes match source; hashes of seven protected credential/policy/history
+  files were unchanged. The temporary fictional preview server was stopped.
+- PR #24 merged as `4ce52cf89683dc757bd3698b9b8236f51c21ff59`. GitHub Actions
+  was enabled, but no branch/merge CI run appeared even after refreshing the PR
+  event. No GitHub CI pass is claimed; local suite evidence is separate.
 
 PR #24 conflicted with the earlier production squash in four files. Resolution
 retained the newer source version, subject guidance, evidence-preservation tests
 and documentation. The resolved tree introduced no source difference from the
 verified v0.21 tree. JavaScript syntax, 87 Python syntax parses, 131 relative links
-and `git diff --check` passed. Full suite was repeated on the resolved tree.
+and `git diff --check` passed. Full suite repeated on the resolved tree: **531 passed**, 19.444 seconds.
 
 Earlier observations below are dated history, not current release limitations.
 
