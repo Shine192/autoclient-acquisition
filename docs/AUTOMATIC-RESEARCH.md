@@ -25,6 +25,50 @@ ideas and terms are centralized in `acquisition_agent/targeting.py:INDUSTRIES`.
 Missing or unsuitable contacts remain held; no address guessing or private
 person-level enrichment. Import never approves or sends; duplicates stay intact.
 
+## Company directories and founder context (v0.22)
+
+In **Find clients → Research sources**, new dashboard sessions default to including
+company directories. Existing sessions keep their original source choice. Changes
+require a new saved session; the UI warns when the form differs. CLI research can
+opt in with `--include-directories`. Advertised-job sessions keep the original
+posting route and do not turn a directory company into a vacancy.
+
+- Clutch, Trustpilot, Google Maps, Klaviyo/Shopify partners and public LinkedIn
+  company pages are discovery hints. Resolve one explicit company website, then
+  fetch official evidence. Directory text never becomes contact/qualification text.
+- Trustpilot's review URL can identify a domain hint. Clutch's explicit website
+  parameter is decoded locally; no advertising/tracking redirect is clicked.
+  Missing or ambiguous websites and access restrictions are reported for manual
+  review. Google Maps/LinkedIn availability is conditional on permitted public
+  content; this is not an authenticated Maps API or LinkedIn scraping integration.
+- Mixed discovery uses at most three search queries. A profile read shares the
+  existing three-page candidate budget; exclusions, same-company duplicates,
+  robots rules, allowances, approval and sender safeguards remain. Old official
+  page caches are retained; repeated directory profiles are deduplicated by URL.
+- Optional `founder_context` requires the company name, full name and founder/co-founder role
+  in one exact official-page quotation. CEO alone is insufficient. The review dialog
+  links to a public founder-profile search; it does not claim a matched/current
+  LinkedIn identity or infer that person's mailbox.
+- `discovery_sources` and founder context remain separate provenance in Research
+  Notes. Official documents stay on the company host. No new Notion columns.
+
+The owner chose **public-source checks only**. The review dialog and new Notion
+review summaries say **Mailbox deliverability: unchecked**. No Hunter key, paid
+verification, SMTP probe or stronger sender gate was added. A published contact
+still needs a suitable purpose; a source check does not establish deliverability,
+consent or buying intent. A third-party-only email remains a research hint.
+
+`email_patterns.hypotheses()` can suggest `firstname`, `firstname.lastname` and
+`f.lastname` formats from a supplied staff-named public example on the same domain.
+A generic hello/info/support inbox does not establish a name format. Outputs are
+unverified research-only hypotheses with the reference URL/quote. This helper
+never updates a lead, recipient, evidence document or approval, and is not wired
+into automatic sending. No inference is labeled verified.
+
+Other manual discovery options: official trade-association directories, public
+conference exhibitor lists and official company press/team/contact pages. Prefer
+relevant agencies and one appropriate contact per company over bulk lists.
+
 ## Credentials and bounded usage
 
 Choose an assistant when creating a discovery session. Its provider is saved

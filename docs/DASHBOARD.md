@@ -86,3 +86,13 @@ See [VALIDATION](../VALIDATION.md) for current tests, responsive screenshots,
 skill checker results and remaining limits. QA uses isolated fictional records,
 not the owner's private database or real client outcomes. Design-tool profiles,
 bootstrap URLs and screenshots remain ignored under `.taste-skill/` / `local-only/`.
+
+## Company research controls (v0.22 source)
+
+**Find clients → Research sources** has one optional directory switch, saved with
+the audience. Changing it warns that the current session differs; Use this saved
+audience restores it. The email dialog labels mailbox deliverability unchecked
+and offers public founder-profile search. A verified official founder quotation
+can appear as context; no direct personal email is inferred into the recipient.
+See [Automatic research](AUTOMATIC-RESEARCH.md) for source limits and provenance.
+Installation/publication status belongs in PROJECT_STATUS.md.

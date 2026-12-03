@@ -45,8 +45,10 @@ def validate_spec(payload, prefs):
     from .commercial import DEFAULT_QUOTE, quote_range
     provider=payload.get('ai_provider','openai')
     if provider not in ('openai','gemini','manual'):raise ValueError('Choose OpenAI API, Gemini API or manual ChatGPT')
+    include_directories=payload.get('include_directories',False)
+    if type(include_directories) is not bool:raise ValueError('Directory-source choice must be true or false')
     quote = payload.get('design_quote', DEFAULT_QUOTE);quote_range(quote)
-    return {'country':country,'city':city,'company_type':company_type,'industries':list(dict.fromkeys(industries)),'kind':kind,'limit':limit, 'design_quote':quote, 'agency_focus':bool(payload.get('agency_focus',False) and company_type=='Agency'), 'ai_provider':provider}
+    return {'country':country,'city':city,'company_type':company_type,'industries':list(dict.fromkeys(industries)),'kind':kind,'limit':limit, 'design_quote':quote, 'agency_focus':bool(payload.get('agency_focus',False) and company_type=='Agency'), 'ai_provider':provider,'include_directories':include_directories}
 
 
 def init(store):
@@ -74,9 +76,13 @@ def build_prompt(spec,profile,prefs,exclusions):
     company_term={'Brand':'brand store','Agency':'email marketing Klaviyo agency','Start-up':'startup company'}[spec['company_type']]
     search_terms=[x['search'] for x in focuses] or ['email marketing']
     queries=['"'+spec['city']+'" "'+spec['country']+'" '+company_term+' '+term+(' freelance email designer Klaviyo' if spec['kind']=='Posted Job' else '') for term in search_terms]
+    from .prospect_sources import search_queries
+    queries=search_queries(queries,spec.get('include_directories',False),spec['kind'])
     shape={'leads':[{'company':'Verified company name','url':'https://official-company.example/','website':'https://official-company.example/',
         'kind':spec['kind'],'country':spec['country'],'location_city':'Observed city or region',
         'type':spec['company_type'],'industry':spec['industries'][0] if spec['industries'] else '',
+        'discovery_sources':[],
+        'founder_context':{'name':'Only when verified on an official page','source_url':'https://official-company.example/about','quote':'Exact company name, founder name and role quotation; otherwise omit founder_context'},
         'title':'Relevant role title or business introduction','source_text':'Exact published page text',
         'source_documents':[{'url':'https://official-company.example/contact','text':'Exact public page text'}],
         'target_evidence':{k:{'url':'https://official-company.example/','quote':'Exact source quotation'} for k in ['location','company_type','industry']},
@@ -87,6 +93,9 @@ def build_prompt(spec,profile,prefs,exclusions):
         'This is a research request, not permission to invent missing facts. Search snippets alone are not evidence. Read official pages and retain exact quotations and URLs. '+
         'Never copy the requested city/type into observed fields unless the research supports it. A service-area mention is not an office. '+
         'For agencies, establish an agency service; for startups, require an explicit startup description, not merely a young company; for brands, establish their own products/services. '+
+        'When a directory led to the company, optionally record up to three discovery_sources objects with source, url and company_website; these are hints, never qualification/contact documents. '
+        'Use Clutch, Trustpilot and Google Maps to discover companies, then follow their explicit official website. LinkedIn company/founder profiles are public role context only; cross-check roles on the official team/about page. Do not scrape logged-in pages or infer a personal email from a profile. Optional additional sources are the Klaviyo/Shopify partner directories, official trade associations, public event exhibitor pages and official company press/contact pages. Directory listings, ratings and staff profiles do not prove hiring, budget or consent. '
+        'For an identified company, public founder-profile lookup can use site:linkedin.com/in/ with the company name and founder/co-founder. A name or CEO title alone does not establish founder status. Include optional founder_context only with an exact company name and founder name/role quote from an official document; otherwise omit it. '
         'Only collect published shared organizational email addresses. Do not guess addresses, use private personal contacts, decode protected addresses, or treat a customer-support inbox as permission to pitch. '+
         'Leave missing contacts unset by omitting them from source text; record incomplete research honestly. Follow advertised application routes; never invent a vacancy. '+
         'Every evidence quote must be a continuous verbatim passage in source_text or source_documents text at that exact cited URL. Do not paraphrase, join separate sentences, or cite the homepage for text from another page. Check this before returning JSON. '+
@@ -167,8 +176,12 @@ def import_batch(store,session,items,prefs,profile,exclusions):
             docs=raw.get('source_documents',[])
             if not isinstance(docs,list) or len(docs)>3:raise ValueError('Use up to three official source documents')
             if any(hostname(d['url'])!=hostname(raw['url']) for d in docs):raise ValueError('Source documents must use the official company host')
+            sources=raw.get('discovery_sources',[])
+            from .prospect_sources import source_name,verified_founder
+            if not isinstance(sources,list) or len(sources)>3 or any(not isinstance(x,dict) or not source_name(x.get('url','')) or hostname(x.get('company_website',''))!=hostname(raw['url']) for x in sources):
+                raise ValueError('Discovery provenance needs supported directory URLs and the matching company website')
             lead=prepare_lead(raw)
-            lead.update(design_quote=spec['design_quote'],quote_schema_version=1,portfolio_url=profile.get('curated_portfolio_url') or profile['portfolio_url'],agency_fit_evidence=raw.get('agency_fit_evidence',{}),business_signal=raw.get('business_signal',{}),employees=raw.get('employees'),location_city=str(raw.get('location_city',''))[:100],industry=raw.get('industry',''),target_evidence=raw.get('target_evidence',{}),target_session={'id':session['id'],'spec':spec})
+            lead.update(founder_context=verified_founder(raw.get('founder_context'),docs,raw['company']),discovery_sources=sources,email_deliverability='unchecked',design_quote=spec['design_quote'],quote_schema_version=1,portfolio_url=profile.get('curated_portfolio_url') or profile['portfolio_url'],agency_fit_evidence=raw.get('agency_fit_evidence',{}),business_signal=raw.get('business_signal',{}),employees=raw.get('employees'),location_city=str(raw.get('location_city',''))[:100],industry=raw.get('industry',''),target_evidence=raw.get('target_evidence',{}),target_session={'id':session['id'],'spec':spec})
             if spec.get('agency_focus'):
                 from .commercial import agency_context
                 lead.update(agency_context(lead,raw))

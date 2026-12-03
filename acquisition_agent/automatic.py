@@ -23,7 +23,7 @@ RUN_USD = .50
 MONTH_USD = 2.0
 MONTH_SEARCH_CREDITS = 50
 DIRECTORIES = {'linkedin.com','facebook.com','instagram.com','yelp.com','clutch.co',
-               'indeed.com','glassdoor.com','upwork.com','goodfirms.co','designrush.com'}
+               'indeed.com','glassdoor.com','upwork.com','goodfirms.co','designrush.com','trustpilot.com','google.com','google.co.uk','google.com.au'}
 
 class Stopped(ValueError):
     pass
@@ -173,6 +173,8 @@ def trusted_candidate(raw,documents,url,spec):
     # Whitelist fields: AI cannot inject contacts, routing, approval or credentials.
     fields=('company','title','country','location_city','type','industry','kind','posted_at','target_evidence','draft')
     result={k:raw[k] for k in fields if k in raw}
+    from .prospect_sources import verified_founder
+    result['founder_context']=verified_founder(raw.get('founder_context'),documents,raw['company'])
     result.update(url=url,website=urlsplit(url).scheme+'://'+urlsplit(url).netloc+'/',
         source_text=documents[0]['text'],source_documents=documents,research_source_url=documents[0]['url'],
         research_level='Fetched public pages',checked_at=now())
@@ -227,9 +229,12 @@ def run(store, session, prefs, profile, exclusions, progress=lambda value:None, 
                     url=row.get('url','') if isinstance(row,dict) else ''
                     if not url.startswith('https://'):continue
                     host=hostname(url)
-                    if any(host==d or host.endswith('.'+d) for d in DIRECTORIES):continue
+                    from .prospect_sources import source_name
+                    directory=source_name(url)
+                    if directory or any(host==d or host.endswith('.'+d) for d in DIRECTORIES):
+                        if not (spec.get('include_directories') and spec['kind']=='Cold Outreach' and directory):continue
                     if excluded({'url':url,'website':url},exclusions) or suppressed(store,url):continue
-                    candidate_key=canonical_url(url) if spec['kind']=='Posted Job' else host
+                    candidate_key=canonical_url(url) if spec['kind']=='Posted Job' or directory else host
                     if candidate_key in seen:continue
                     seen.add(candidate_key)
                     # Never pay to redraft or overwrite an existing company/job.
@@ -238,24 +243,43 @@ def run(store, session, prefs, profile, exclusions, progress=lambda value:None, 
                         result['duplicates']+=1;continue
                     candidates.append(url)
                 update('Searching')
+            resolved_seen=set()
             for url in candidates[:spec['limit']]:
                 check();documents=[];result['researched']+=1;update('Reading public sources')
-                from .prospect_research import supporting_pages
-                pages=[url]
-                for page in pages:
+                from .prospect_research import supporting_pages,ResearchText
+                from .prospect_sources import source_name,resolve_company
+                discovery_url=url;directory=source_name(url);directory_reads=0
+                def read_page(page):
                     check();key='page-v2:'+canonical_url(page);cached=cache_get(store,key,24)
                     if cached is None:
                         result['pages_attempted']+=1
-                        try:document=research(page)
-                        except ValueError:
-                            continue # Robots/HTTP/access failures are never bypassed.
-                        # ResearchText is string-compatible; retain navigation before slicing.
-                        cached={'text':document[:9000],'links':list(getattr(document,'links',()))}
+                        document=research(page)
+                        cached={'text':document[:9000],'links':list(getattr(document,'links',())),
+                                'company_links':list(getattr(document,'company_links',()))}
                         cache_put(store,key,cached)
-                    text=cached['text']
-                    if page==url:
-                        pages.extend(supporting_pages(url,cached['links']))
-                    if text:documents.append({'url':page,'text':text})
+                    return ResearchText(cached['text'],cached['links'],cached.get('company_links',()))
+                if directory:
+                    try:url,directory_reads=resolve_company(url,read_page)
+                    except ValueError:
+                        result['errors'].append({'source':discovery_url,'error':'Directory profile could not be read under its access rules; skipped without bypass.'});continue
+                    if not url:
+                        result['errors'].append({'source':discovery_url,'error':'Directory has no single explicit official company website. Review its website link manually; no draft generated.'});continue
+                    if excluded({'url':url,'website':url},exclusions) or suppressed(store,url):continue
+                    existing_id=prepare_lead({'url':url,'kind':spec['kind']})['id']
+                    if store.db.execute('SELECT 1 FROM leads WHERE id=?',(existing_id,)).fetchone():
+                        result['duplicates']+=1;continue
+                if spec['kind']=='Cold Outreach':
+                    if hostname(url) in resolved_seen:
+                        result['duplicates']+=1;continue
+                    resolved_seen.add(hostname(url))
+                pages=[url]
+                # The directory lookup shares the existing three-page budget.
+                for page_index,page in enumerate(pages):
+                    if page_index>=3-directory_reads:break
+                    try:document=read_page(page)
+                    except ValueError:continue
+                    if page==url:pages.extend(supporting_pages(url,document.links))
+                    if document:documents.append({'url':page,'text':str(document)})
                 if not documents:
                     result['errors'].append({'source':url,'error':'No readable permitted public sources. No AI request made.'});continue
                 # The original source must have been fetched, especially for advertised jobs.
@@ -269,6 +293,7 @@ def run(store, session, prefs, profile, exclusions, progress=lambda value:None, 
                     if not isinstance(items,list) or len(items)>1:raise ValueError('Expected zero or one researched company')
                     if not items:continue
                     raw=trusted_candidate(items[0],documents,url,spec)
+                    if directory:raw['discovery_sources']=[{'source':directory,'url':discovery_url,'company_website':url}]
                     if excluded(raw,exclusions) or suppressed(store,url,raw.get('company',''),prepare_lead(raw).get('email','')):raise ValueError('Excluded or suppressed company/contact')
                     before={lead['id'] for lead in store.leads()}
                     imported=targeting.import_batch(store,session,[raw],prefs,profile,exclusions)

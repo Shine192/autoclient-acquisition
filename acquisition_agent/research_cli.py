@@ -37,6 +37,7 @@ def main():
     p.add_argument('--kind',choices=['Cold Outreach','Posted Job'],default='Cold Outreach')
     p.add_argument('--limit',type=int,default=3)
     p.add_argument('--provider',choices=['openai','gemini'],default='openai')
+    p.add_argument('--include-directories',action='store_true',help='Resolve company-directory results to official sites for prospective-client research')
     args=p.parse_args()
     root,s=load_settings(args.installation)
     # Harmless credential check before reserving credit or creating a session.
@@ -50,7 +51,7 @@ def main():
     store=Store(Path(args.state_dir).resolve() if args.state_dir else root/'state')
     try:
         spec={'country':args.country,'city':args.city,'company_type':args.company_type,
-              'industries':args.industry,'kind':args.kind,'limit':args.limit,'ai_provider':args.provider}
+              'industries':args.industry,'kind':args.kind,'limit':args.limit,'ai_provider':args.provider,'include_directories':args.include_directories}
         session=create_session(store,spec,s['preferences'],s['profile'],s['exclusions'])
         def progress(result):
             print(json.dumps({k:result[k] for k in ('stage','researched','drafts','new','duplicates') if k in result}),flush=True)

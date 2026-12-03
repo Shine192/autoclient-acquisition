@@ -36,6 +36,44 @@ class AutomaticTests(unittest.TestCase):
             result=auto.run(self.store,self.session,self.prefs,self.profile,self.exclusions,**kwargs)
         return result,search,research,api
 
+    def test_directory_resolution_uses_official_evidence_and_existing_page_budget(self):
+        from acquisition_agent.prospect_research import ResearchText
+        self.session['spec']['include_directories']=True
+        directory='https://clutch.co/profile/paper-cocoa'
+        def fetched(url):
+            if url==directory:return ResearchText('Directory-only unsupported claims',company_links=['https://paper.example/'])
+            return self.fixture.text
+        with patch.object(auto,'search',return_value=[{'url':directory}]),patch.object(auto,'research',side_effect=fetched) as read,patch.object(auto,'api_json',return_value=self.response()) as api:
+            result=auto.run(self.store,self.session,self.prefs,self.profile,self.exclusions)
+        self.assertEqual(result['new'],1);self.assertEqual(result['drafts'],1)
+        self.assertEqual(read.call_count,3)
+        lead=self.store.leads()[0]
+        self.assertEqual(lead['email'],'hello@paper.example')
+        self.assertEqual(lead['discovery_sources'][0]['url'],directory)
+        self.assertEqual(lead['email_deliverability'],'unchecked')
+        self.assertTrue(all('clutch.co' not in doc['url'] for doc in lead['source_documents']))
+        self.assertNotIn('Directory-only unsupported claims',api.call_args.kwargs['payload']['input'])
+        self.assertFalse(lead.get('approved'))
+
+    def test_distinct_directory_profiles_are_not_collapsed_by_the_directory_host(self):
+        from acquisition_agent.prospect_research import ResearchText
+        self.session['spec'].update(include_directories=True,limit=2)
+        urls=['https://clutch.co/profile/one','https://clutch.co/profile/two']
+        def fetched(url):
+            if url in urls:return ResearchText('Profile',company_links=['https://'+url.rsplit('/',1)[1]+'.example/'])
+            return self.fixture.text
+        with patch.object(auto,'search',return_value=[{'url':u} for u in urls]),patch.object(auto,'research',side_effect=fetched),patch.object(auto,'generate',return_value={'leads':[]}) as gen:
+            result=auto.run(self.store,self.session,self.prefs,self.profile,self.exclusions)
+        self.assertEqual(result['researched'],2);self.assertEqual(gen.call_count,2)
+        self.assertEqual(result['pages_attempted'],6)
+
+    def test_unresolved_directory_never_spends_model_allowance_or_creates_a_lead(self):
+        self.session['spec']['include_directories']=True
+        with patch.object(auto,'search',return_value=[{'url':'https://clutch.co/profile/unknown'}]),patch.object(auto,'research',return_value='No explicit company website'),patch.object(auto,'generate') as gen:
+            result=auto.run(self.store,self.session,self.prefs,self.profile,self.exclusions)
+        gen.assert_not_called();self.assertEqual(result['new'],0)
+        self.assertIn('official company website',result['errors'][0]['error'])
+
     def test_full_pipeline_saves_valid_draft_without_approval_or_queue(self):
         result,search,research,api=self.pipeline()
         self.assertEqual(result['new'],1);self.assertEqual(result['drafts'],1)

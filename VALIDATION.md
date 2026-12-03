@@ -1,5 +1,48 @@
 # Validation
 
+## December 3 company-source update (v0.22)
+
+The owner requested company/agency discovery through Trustpilot, Clutch, LinkedIn
+and Google Maps, then selected agencies across saved markets for the live sample.
+They explicitly chose **public-source checks only; mailbox deliverability unchecked**.
+No verifier key/account, paid verification, SMTP probe, message, approval or live
+Notion insertion was used. Repository baseline is owner commit `bf04453dc`.
+
+- Owner-approved Mac installation completed: 61 application files match source;
+  hashes of all 56 protected credential/config/history files are unchanged.
+  Minimum 49 and draft-only local delivery verified. A rollback copy was retained.
+  The lingering idle agent was stopped with operation locks held; app/workers were
+  not restarted. No API generation, Notion write or mail dispatch occurred.
+- Final full offline suite: **543 tests passed**, 22.366 seconds, including
+  the founder-association guard and v0.22 source metadata.
+- New regressions cover Trustpilot domain hints, Clutch tracking-parameter decoding
+  without clicks, explicit Maps website links, unsafe and ambiguous links, partner
+  profiles, frozen boolean source choice and posted-job boundaries.
+- Mocked integration verifies directory text is absent from the model's official
+  evidence, published company contact extraction, no approval/queue creation,
+  preservation of the three-page budget, no model call for unresolved profiles
+  and separate processing of profiles on the same directory host.
+- Founder quotations must include the target company, full name and founder role;
+  CEO-only and different-client quotes are rejected. Pattern tests retain an
+  unchecked research-only status, reject shared/foreign-domain reference inboxes
+  and handle a standard www website with a root-domain email.
+- JavaScript syntax passed. Research CLI help exposes `--include-directories`.
+  Static syntax check passed for 90 Python files; 39 Markdown documents have no
+  broken local links. Git whitespace checks passed.
+- Isolated browser check: new Research sources checkbox is on by default; a manual
+  London session saved the choice, changing it displayed the unsaved-audience
+  warning, and opportunity review displayed Mailbox deliverability: unchecked
+  plus public founder-profile search. No research/API generation ran from that UI.
+- Connected Firecrawl reads produced a small source-linked agency sample, held in
+  ignored local files. Two agencies had emails on their own pages; one address was
+  directory-only, one official route was a form. Google Maps-indexed search yielded
+  no usable listing in this sample. Conditional public-page routing is implemented;
+  no successful logged-in LinkedIn or Maps API integration is claimed.
+- An earlier final test attempt was not executed because automatic approval review
+  hit an account usage limit. The normal approved retry ran successfully; no
+  approval check was bypassed. No new GitHub publication is authorized here.
+
+
 ## December 3 dark-theme update
 
 **GATE: OPEN 16 (rounds used up)** — three rounds, not a design-gate pass.

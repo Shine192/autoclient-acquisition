@@ -146,7 +146,7 @@ class Panel:
             if not os.getenv('NOTION_TOKEN'):readiness['blockers'].append('Connect Notion in this local app before approving.')
             if setup_issue:readiness['blockers'].append(setup_issue)
             readiness['can_approve']=not readiness['blockers']
-            return {k:lead.get(k) for k in ('id','company','title','kind','status','country','url','email','reasons','source_documents','source_text','draft','draft_error','research_warning','remote_eligibility','notion_page_id','rate_per_email','currency','hours_per_week','website','followup_draft')} | {'prompt':draft_prompt(lead,profile,prefs), 'offer':delivery.recommend(lead,sending), 'review':readiness}
+            return {k:lead.get(k) for k in ('id','company','title','kind','status','country','url','email','reasons','source_documents','source_text','draft','draft_error','research_warning','remote_eligibility','notion_page_id','rate_per_email','currency','hours_per_week','website','followup_draft','founder_context','discovery_sources','email_deliverability')} | {'prompt':draft_prompt(lead,profile,prefs), 'offer':delivery.recommend(lead,sending), 'review':readiness}
         finally:
             store.db.close()
 

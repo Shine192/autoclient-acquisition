@@ -30,6 +30,7 @@ def prepare(store, notion, lead, config, profile, prefs, exclusions):
                'Passed source, contact, draft, fit and timezone checks.') +
                '\nCompany: ' + facts.get('company', '') +
                '\nRecipient: ' + (facts.get('email') or 'Missing appropriate published contact') +
+               '\nMailbox deliverability: unchecked (public-source checks only).' +
                '\nCompany timezone: ' + (facts.get('company_time_zone') or 'Unverified') +
                '\nOffer: ' + config['offers']['paid_test']['scope'] +
                '\nFinal step: review the recipient, message and contact purpose; set STATUS to Approve. ' +

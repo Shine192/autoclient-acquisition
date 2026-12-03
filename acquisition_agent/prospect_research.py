@@ -12,7 +12,7 @@ RESEARCH_STRATEGY = (
     'Record missing evidence as unknown rather than completing a quota with weak prospects. '
     'Official contact purpose must support the intended message. Finder tools, directories and LinkedIn can suggest '
     'where to research; they do not replace published organizational contact evidence or prove deliverability, consent or interest. '
-    'Never guess email patterns, buy lists, contact multiple people at the same company, or substitute support/press/HR '
+    'Pattern suggestions are unverified research hypotheses, never recipient evidence. A public shared inbox cannot establish a personal-name format. Never place a guessed address in source text or the recipient field. Do not buy lists, contact multiple people at the same company, or substitute support/press/HR '
     'for a business introduction. Preserve specifically authorized work-enquiry routes. '
     'Do not infer budget, hiring or workload from company size, country or a fit score. '
     'Keep research bounded to the supplied page and spending limits; no extra tools or purchases.'
@@ -21,9 +21,10 @@ RESEARCH_STRATEGY = (
 
 class ResearchText(str):
     """String-compatible visible text with a small set of official navigation links."""
-    def __new__(cls, text, links=()):
+    def __new__(cls, text, links=(), company_links=()):
         value = super().__new__(cls, text)
         value.links = tuple(links)
+        value.company_links = tuple(company_links)
         return value
 
 

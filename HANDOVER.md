@@ -89,7 +89,7 @@ See [architecture](docs/ARCHITECTURE.md) for data flow. Start with these files:
 5. Follow [operations/recovery](docs/OPERATIONS.md). Never reset/reinitialize the
    ledger, copy sample config onto production, or retry an uncertain send.
 6. Update affected docs before finishing. Leave changes local unless the owner
-   explicitly authorizes staging/publication. The December 3 release has explicit installation/publication/merge authorization;
+   explicitly authorizes staging/publication. The December 3 v0.21 release had explicit installation/publication/merge authorization;
    do not generalize that authorization to later changes.
 
 For the limited IR Solutions HR work-enquiry exception and Prism's historical
@@ -185,3 +185,19 @@ was installed separately after explicit owner approval, by replacing only the tw
 UI files with rollback copies and protected-file hash verification. Repository
 edits remain local; check current status before any future publication. Existing app density and real operational data take
 precedence over the taste skill's marketing hero/photograph/scroll-moment recipes.
+
+### Company-source continuation
+
+v0.22 is installed after separate owner approval; source changes based on owner
+commit `bf04453dc` remain local. Check current status before publishing. `prospect_sources.py` resolves supported directory
+hints, rejects ambiguous/unsafe company links and validates optional founder
+quotations. `automatic.py` shares the three-page budget across directory and
+company reads; `targeting.py` freezes `include_directories` per session. CLI opt-in
+is `--include-directories`; existing sessions default to official-only.
+
+The owner explicitly chose public-source checks with deliverability unchecked.
+`email_patterns.py` is a research-only helper, never a recipient writer. No verifier
+account, key, SMTP probing or new approval bypass exists. `providers.py` and the
+hosted parser retain discovery/founder provenance separately from official evidence.
+See [Automatic research](docs/AUTOMATIC-RESEARCH.md) for the shared source policy.
+Keep the live agency sample and contacts out of public source.

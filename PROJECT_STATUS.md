@@ -1,8 +1,33 @@
 # Project status
 
-Last update: **2026-12-03**, Asia/Bangkok. Source **v0.21.0**. Owner explicitly
-approved the Mac installation and publication/merge to `Shine192/autoclient-acquisition`,
-overriding the earlier local-files-only restriction for this release.
+Last update: **2026-12-03**, Asia/Bangkok. Source **v0.22.0**, installed into the Mac app after explicit owner approval.
+Source changes remain uncommitted; no v0.22 GitHub publication is authorized.
+
+## Company-source update installed
+
+Based on owner commit `bf04453dc` (dark UI). Source v0.22 adds optional company
+lookup through Clutch, Trustpilot, Google Maps, Klaviyo/Shopify partner profiles
+and public LinkedIn company pages. Only official company pages become fit/contact
+evidence. Missing/ambiguous or inaccessible listings stay in research, with
+three searches/three candidate-page reads retained. Existing sessions stay unchanged.
+
+The owner selected agencies across saved markets for a small live sample and
+**public-source checks only**, with mailbox deliverability labeled **unchecked**.
+No paid verifier or new sending gate was introduced. Optional founder context
+needs an exact official company/name/role quote; the review dialog offers public profile
+search. Pattern hypotheses are research-only and cannot set a recipient.
+
+The owner separately approved v0.22 installation after closing the dashboard.
+Its remaining idle background agent was stopped while operation locks were held.
+Installation verified **61 application files** match source and **56 protected
+credential/config/history files** are unchanged. Minimum **49 inclusive**,
+draft-only local delivery and the existing dark theme remain. A rollback copy was
+kept. Dashboard/workers remain stopped; reopen using `Run-Shine.command`.
+No v0.22 publication, live automated generation, Notion insertion or email sending
+was performed. All **543 tests pass**; the source-choice warning and unchecked-deliverability
+label were verified in an isolated browser preview. See
+[automatic research](docs/AUTOMATIC-RESEARCH.md) and [validation](VALIDATION.md). Live sample details are ignored local artifacts,
+not public configuration or ready-to-send records.
 
 ## Dark theme installed locally
 
@@ -10,11 +35,11 @@ The owner's requested dark UI is implemented in the repository's dashboard asset
 After the owner separately approved this theme installation, only the two UI
 files were installed into the existing Mac app. They match source; hashes of
 nine protected credential/config/history files were unchanged. Rollback copies
-were kept. This theme is **not published to GitHub**; repository edits remain local. Default dark mode uses charcoal surfaces, soft white text, Shine
+were kept. The owner committed the theme as `bf04453dc`; its current public deployment was
+not rechecked by this source-update task. Default dark mode uses charcoal surfaces, soft white text, Shine
 blue actions, distinct status colors and native dark controls. Email editor,
 follow-up preview, mobile navigation and all six views share semantic tokens.
-No theme switch, new dependency or sender/research behavior was added. The earlier
-pilot documentation edits remain local alongside this styling update.
+No theme switch, new dependency or sender/research behavior was added. The current company-source and pilot documentation updates remain local.
 
 Thirty existing dashboard tests passed. Isolated visual checks covered all six
 views and the dialog; native form/focus states and exact 390/320 CSS-width overflow

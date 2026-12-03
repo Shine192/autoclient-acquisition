@@ -38,6 +38,7 @@ def read_lead(page,preferences):
           'discovered_at':notes.get('collected',''),'source_text':doc['text'],'source_documents':notes['source_documents'],
           'research_source_url':notes.get('source',doc['url']),'research_level':notes.get('research_level','Supplied research'),
           'research_warning':notes.get('research_warning',''),'checked_at':notes.get('checked_at',''),
+          'discovery_sources':notes.get('discovery_sources',[]),'founder_context':notes.get('founder_context',{}),'email_deliverability':'unchecked',
           'email_candidates':notes.get('email_candidates',[]),'target_session':notes.get('target_session'),
           'location_city':notes.get('location_city',''),'industry':notes.get('industry',''),
           'target_evidence':notes.get('target_evidence',{}),'target_reasons':notes.get('target_reasons',[]),

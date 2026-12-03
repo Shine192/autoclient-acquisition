@@ -58,3 +58,13 @@ without deleting them. Ready for your approval retains its research-ready and
 49 minimum checks. The incomplete-record view is named **3 · Needs research**;
 its filter is preserved. Use that view or adjust a view filter to inspect held
 records. Visibility does not change eligibility, approval or delivery history.
+
+## Discovery provenance and mailbox status
+
+v0.22 source retains `discovery_sources`, optional official founder context and
+`email_deliverability: unchecked` in existing Research Notes. New review summaries
+state that mailbox deliverability is unchecked. These do not create new columns,
+authorize mail or replace official contact-purpose evidence. A directory-listed
+or pattern-derived address stays outside the sendable recipient field until the
+existing published-evidence checks can establish it. See
+[Automatic research](AUTOMATIC-RESEARCH.md) for the shared source policy.

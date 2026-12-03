@@ -53,3 +53,7 @@ On December 3, 2026 the owner explicitly approved the v0.21 Mac installation and
 public GitHub release/merge, superseding the earlier local-only restriction for
 this release. This is not standing approval for unrelated future publication.
 Keep actual release, connection and pilot evidence in PROJECT_STATUS.md.
+
+The owner separately approved installing the tested v0.22 company-source update
+on December 3. That approval covers the Mac installation only, not staging,
+commits or GitHub publication. Keep safeguards and private state intact.

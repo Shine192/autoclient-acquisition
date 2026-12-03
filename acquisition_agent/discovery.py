@@ -49,7 +49,8 @@ def research(url):
         raise ValueError("Source disallows this research fetch")
     from .prospect_research import ResearchText, official_links
     html = fetch_text(url)
-    return ResearchText(plain_text(html), official_links(html, url))
+    from .prospect_sources import company_links
+    return ResearchText(plain_text(html), official_links(html, url), company_links(html,url))
 
 
 def rss(url):
