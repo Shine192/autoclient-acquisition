@@ -4,7 +4,8 @@ Research suitable clients, prepare evidence-backed email drafts, review them in
 Notion, and deliver approved sequences through a guarded GitHub sender.
 This is a single-user tool for Shine's Figma email-design and Klaviyo services.
 
-Source is v0.21.0; the existing installed app remains a separate runtime.
+Source is v0.21.0 with a local dark-theme update, installed on the Mac but not
+published to GitHub. The installed app remains a separate runtime.
 See [dashboard changes](docs/DASHBOARD.md) before installation.
 
 Start with [project status](PROJECT_STATUS.md), [handover](HANDOVER.md), and

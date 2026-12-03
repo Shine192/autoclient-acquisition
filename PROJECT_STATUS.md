@@ -4,6 +4,24 @@ Last update: **2026-12-03**, Asia/Bangkok. Source **v0.21.0**. Owner explicitly
 approved the Mac installation and publication/merge to `Shine192/autoclient-acquisition`,
 overriding the earlier local-files-only restriction for this release.
 
+## Dark theme installed locally
+
+The owner's requested dark UI is implemented in the repository's dashboard assets.
+After the owner separately approved this theme installation, only the two UI
+files were installed into the existing Mac app. They match source; hashes of
+nine protected credential/config/history files were unchanged. Rollback copies
+were kept. This theme is **not published to GitHub**; repository edits remain local. Default dark mode uses charcoal surfaces, soft white text, Shine
+blue actions, distinct status colors and native dark controls. Email editor,
+follow-up preview, mobile navigation and all six views share semantic tokens.
+No theme switch, new dependency or sender/research behavior was added. The earlier
+pilot documentation edits remain local alongside this styling update.
+
+Thirty existing dashboard tests passed. Isolated visual checks covered all six
+views and the dialog; native form/focus states and exact 390/320 CSS-width overflow
+checks passed. The design gate ended `GATE: OPEN 16 (rounds used up)` on retained marketing
+layout/style findings; it did not pass. Full skill findings and checker limits
+are recorded in [VALIDATION](VALIDATION.md).
+
 ## Release and checks
 
 The final Mac update was installed with minimum **49 inclusive** and draft-only
@@ -52,24 +70,33 @@ subject to exact Notion approval, current eligibility and configured windows.
 ## Connections and pilot
 
 Read-only checks verified saved Firecrawl account and Notion source access.
-OpenAI returned **HTTP 401**, including after the owner reported replacing the
-key. The private installed `.env` contains one key entry; no key was exposed. Its
-modification date remained October 21 after the reported replacements, suggesting
-setup ran elsewhere or did not finish saving. The owner was given the exact
-installed setup path and asked to wait for Setup finished before another check.
+After the owner completed the exact installed setup, OpenAI model access passed
+for `gpt-6-luna`; the earlier HTTP 401 is resolved. No key was exposed.
+
 The approved **up-to-three advertised freelance email-design jobs in London**
-pilot has **not run**. No paid draft generation or research run was started.
-Replace the installed key privately, recheck authentication, then run that
-specific draft-only pilot and read back its Notion records. No automatic retry.
+pilot was attempted using the installed draft-only settings: one search, one
+candidate researched, three public-page attempts. The first draft request returned
+**HTTP 429** and the run stopped. **Zero new leads, drafts or Notion syncs**.
+No approval or direct mail dispatch occurred. The session and a research incident
+(HTTP 429) were saved in the installed app's Errors & activity history.
+
+The app retained USD 0.0064686 of AI allowance and two reserved search credits;
+these are reservations, not verified invoice charges. The HTTP wrapper discards
+provider response bodies, so this run cannot distinguish request throttling from
+credit/spend/usage limits. Check the OpenAI project's billing and limits before
+a deliberate fresh session; do not replay this stopped session, reset allowance
+or automatically switch providers. Private run details remain ignored locally.
 
 ## Remaining issues and next tasks
 
 | Priority | Evidence / limitation | Next action |
 | --- | --- | --- |
-| 1 | OpenAI rejects the saved key with 401 | Save a valid key privately in the installed app; recheck before the London pilot |
+| 1 | OpenAI authentication works, but the London pilot stopped on the first draft request with HTTP 429 | Check API credit/spend/usage and rate limits; retry deliberately after the provider issue is resolved |
 | 1 | Chrome automation timed out even after the owner left it idle | Finish the requested Chrome-specific review when browser access works; six pages were checked in the in-app browser instead |
 | 1 | Native timer previously had multi-hour gaps | Inspect current provider execution history AND matching GitHub checks; release/test success alone does not prove cadence |
+| 2 | Tablet filter displays remain crowded at 768/820 in screenshots | Consider stacking secondary filters earlier in a focused layout change |
 | 2 | Prior research repairs regressed; stale-seed overwrite reproduced and fixed | Observe one normal Mac sync after release and compare Notion evidence without rewriting it |
+| 2 | HTTP errors retain only status; 429 incident wording cannot distinguish billing from throttling | Consider a tested allowlist of safe provider error codes in a focused change; never log raw response bodies |
 | 2 | Hosted policy-summary wording still describes separate follow-up approval | Align this diagnostic with current one-approval sequence behavior in a focused follow-up |
 | 2 | Public fixtures retain legacy offer/campaign/follow-up defaults | Never copy fixtures onto production; review any future migration explicitly |
 | 2 | Local Python uses LibreSSL 2.8.3 | Evaluate a modern runtime separately; retain TLS verification |

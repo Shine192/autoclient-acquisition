@@ -84,10 +84,16 @@ hosted delivery is separate and follows [Client development](CLIENT-DEVELOPMENT.
 
 ## Connection-check and pilot status
 
-On December 3, saved Firecrawl account access and the intended Notion source
-were verified read-only. OpenAI returned HTTP 401, including after a private key
-replacement was reported. The approved London advertised-job pilot (up to three,
-draft-only) has not started. Fix authentication before creating its research session;
-do not replay a started session or spend search allowance against a known failed key.
-See [OpenAI authentication guidance](https://help.openai.com/en/articles/6882433-incorrect-api-key-provided).
-Gemini access/free quota and research quality were not live-tested by this check.
+On December 3, saved Firecrawl account and Notion source access were verified.
+After private setup completed in the exact installation, OpenAI model access
+passed; the earlier 401 is resolved. The approved London advertised-job pilot
+(up to three, draft-only) then stopped on the first model request with HTTP 429:
+one search, one candidate, three page attempts, zero drafts or Notion records.
+The session and research incident are saved; usage reservations are retained.
+
+The current HTTP wrapper keeps status only, so the underlying 429 cause is
+unknown. Check the project's credit, spend/usage limits and rate limits before
+a deliberate fresh session; do not replay the stopped session or reset allowance.
+[OpenAI error guidance](https://developers.openai.com/api/docs/guides/error-codes)
+distinguishes these causes. No automatic retry or fallback ran. Gemini access/free
+quota and live research quality remain unverified. See project status for details.

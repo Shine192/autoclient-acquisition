@@ -171,3 +171,17 @@ The approved first automatic pilot is up to three advertised freelance
 email-design jobs in London, draft-only with approval in Notion. Check current
 [connection/pilot status](PROJECT_STATUS.md) before spending research allowance.
 ChatGPT Plus does not supply API access or credit. Never expose keys in a handover.
+
+### Dark theme continuation
+
+The current local UI defaults to dark through `panel_assets/style.css` and the
+HTML theme/color-scheme metadata. Root palette tokens distinguish background,
+surface, inset editor, hover, selection and semantic status colors. Keep all
+components on those tokens; do not reintroduce hardcoded light surfaces. Links
+use a lighter blue than filled actions for dark-background contrast. Geist stays
+self-hosted; advanced JSON uses the native monospace fallback. No theme JavaScript,
+OS-preference detection or provider/sender change is involved. This styling update
+was installed separately after explicit owner approval, by replacing only the two
+UI files with rollback copies and protected-file hash verification. Repository
+edits remain local; check current status before any future publication. Existing app density and real operational data take
+precedence over the taste skill's marketing hero/photograph/scroll-moment recipes.

@@ -4,6 +4,24 @@ Source **v0.21.0**, December 3, 2026. Installation/release observations are in
 [project status](../PROJECT_STATUS.md). Use [README](../README.md)
 for an isolated development server and [Operations](OPERATIONS.md) for real work.
 
+## Dark theme (installed local update)
+
+The dashboard now defaults to dark. After separate owner approval, the two UI
+files were installed into the existing Mac app; the theme has not been published
+to GitHub. Refresh/reopen the dashboard to load the updated assets. No toggle
+or automatic OS-theme selection was added.
+
+- Background `#101316`, surface `#181c21`, inset editor `#12161b`; soft white
+  `#e8edf4` text, muted `#a1adbb`, blue `#3265dc` actions and lighter blue links.
+- Shared semantic tokens cover controls, table headers/rows, dialogs, notices,
+  badges, errors, readonly/disabled fields, selection, scrims and mobile navigation.
+- Head/CSS color-scheme metadata gives native selects and checkboxes a dark theme.
+  Visible focus stays high contrast; checkbox labels have a 44px minimum target.
+- Follow-up text has an inset reading surface next to the email-review workflow.
+  Existing content, brand artwork, navigation, density and sender controls remain.
+
+See [validation](../VALIDATION.md) for actual checks and design-gate limitations.
+
 ## Interface
 
 - Overview defaults to Ready for approval and exposes company email, website,

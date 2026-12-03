@@ -1,5 +1,123 @@
 # Validation
 
+## December 3 dark-theme update
+
+**GATE: OPEN 16 (rounds used up)** — three rounds, not a design-gate pass.
+The dark theme was installed after separate owner approval. Only `style.css` and
+`index.html` were replaced, with rollback copies; both match source and hashes
+of nine credential/config/history files were unchanged. No GitHub publication,
+research run, approval or send was performed by this styling task.
+
+### Actual checks
+
+- Existing dashboard suite: **30 tests passed**, 15.816 seconds, including private
+  asset serving, editing and HTTP protections. No new tests mirror the CSS.
+- Core contrast ratios: main text/surface 14.55:1, muted text/surface 7.51:1,
+  links/surface 9.09:1, primary label 5.21:1, semantic status text above 8.8:1.
+  Inset control-border contrast 3.15:1. This is not a full WCAG certification.
+- In-app browser: six desktop pages and the message/follow-up dialog inspected;
+  no visible light panels in the five secondary views. Keyboard Tab focused the
+  inset editor with its light blue focus ring. Mobile drawer and dialog checked;
+  exact CSS widths 390 and 320 had no horizontal document overflow, and the
+  390 dialog had no internal horizontal overflow. Browser zoom required viewport
+  compensation; intermediate uncompensated widths are not exact-size evidence.
+- Skill screenshots were captured and visually inspected at 1440/1024/820/768/390.
+  The stitched screenshots truncate fixed-sidebar capture; separate in-app review
+  verified the actual sidebar and drawer. Tablet native-select display values remain
+  crowded at 768/820; full options are accessible, but an earlier filter-stack
+  breakpoint is a follow-up UX consideration.
+- Skill full consistency completed at 1440/1024/820/768/390: 146 raw FAIL and
+  14 WARN. FAIL families were marketing composition, button styles, grid rules
+  and the intentionally closed off-canvas sidebar (specifically waived below).
+  No contrast/focus/document-overflow/collision/tap FAIL was reported. Stdout JSON
+  truncated at 64 KiB; the complete saved `report.json` was inspected instead.
+- Standalone layout check returned one 1440 result (no `.wrap`, no horizontal
+  overflow), then crashed with `Cannot read properties of undefined (reading
+  'map')`. Its five-size run is incomplete; other checks provide separate evidence.
+- Skill performance at 1440/390: **0 FAIL, 2 WARN**, 237.6 KiB total transfer,
+  one self-hosted font; observed LCP 96/144ms and layout shift 0.016/0.
+  Warnings are the existing inline SVG logo's natural/display size, one per width.
+- Copy lint: zero FAIL; retained `copy-stat-strip` WARN describes actual fixture
+  screening counts, not invented client outcomes. Interface wording was preserved.
+- The URL-mode gate cache misses this Python project's asset folder. An unchanged
+  intermediate rerun reused earlier findings; the last run used the actual
+  `#pipeline` view URL and rechecked the final assets. Kit files were not edited.
+  Final gate: 16 open findings, five specific waivers, 12 WARN.
+- QA uses isolated fictional records, no provider credentials. Artifacts and
+  bootstrap URLs remain ignored under `local-only/` and `.taste-skill/`.
+
+Software kind; brand palette from `start.mjs brand`: charcoal background/surface,
+soft white ink, Shine blue action; Geist retained locally, native monospace.
+Voice: existing practical workflow labels and honest operational instructions.
+Existing logo remains full color. No new copy claims, assumed facts, coined name,
+photographs, stand-ins, client slots, hero, effect, scene, scroll moment or public
+canonical/form destination was added. These marketing recipes do not fit the
+requested restyle of the actual authenticated dashboard.
+
+### Open gate findings
+
+The compact sidebar/workspace, toolbar, status dot, disclosures and empty state
+are retained. Full-screen marketing sections or extra pictures would obstruct the
+owner's review workflow. These findings remain open, not silently waived.
+
+| Check | Exact target |
+| --- | --- |
+| button-styles | `(the page)` |
+| off-grid | `p#connection-status` |
+| off-grid | `section#pipeline > details.pipeline-totals > summary` |
+| hero-screen | `main#main-content > header` |
+| hero-screen | `main#main-content > div.connection-row` |
+| section-height | `main#main-content > div.connection-row` |
+| section-height | `section#pipeline` |
+| section-air | `main#main-content > div.connection-row / section#pipeline` |
+| one-section | `main#main-content > header` |
+| container-edges | `main#main-content > header` |
+| container-edges | `section#pipeline` |
+| container-edges | `main#main-content > footer` |
+| container-edges | `a.skip-link` |
+| container-edges | `aside#workspace-nav` |
+| container-edges | `p#empty` |
+| container-edges | `p#connection-status` |
+
+### Specific waivers
+
+- `no-visual` / `section#pipeline`: This is the actual working opportunity table and review interface, not a marketing feature section needing a mock or photograph.
+- `off-viewport` / `aside#workspace-nav`: The closed mobile drawer is intentionally off canvas, inert and aria-hidden; it opens with explicit navigation controls.
+- `container` / `page`: The existing app uses a sidebar and main element with equal content padding; it does not need a marketing wrap class.
+- `button-styles` / `(one screen)`: The selected sidebar item is a navigation state alongside primary and secondary work controls, not a third marketing call-to-action style.
+- `text-only` / `section#pipeline`: This is the working outreach table and its filtered empty state, not a marketing closing section; adding a photograph or mock would obstruct the requested review workflow.
+
+### Retained warnings
+
+- `copy-headings`: “Your outreach” names this workspace's task.
+- `copy-buttons`, `label-centre`: sidebar nouns and left-aligned icons identify views.
+- `stranded-action` (Pause and Find clients): global toolbar and section action positions.
+- `copy-length`, `copy-stat-strip`: operational captions and actual screening counts.
+- `links`: the Evidence anchor has a click handler that opens its parent details;
+  the checker only follows the static href (`app.js`, review-navigation handler).
+- `share-meta`: private authenticated dashboard has no public share image/canonical.
+- `effect-kind`: inspector asset read returned 401; actual page had no broken
+  requests, and this theme adds no effect or WebGL.
+- `fold-cut` (two targets): ordinary scrollable application content crosses the
+  viewport fold; it is not a fixed-height marketing hero.
+
+
+## December 3 live London pilot
+
+After the owner completed private setup, read-only model access to `gpt-6-luna`
+succeeded. The authorized draft-only London agency/advertised-job pilot used
+the installed config/state and limit three. It performed one search, researched
+one candidate and attempted three public pages, then stopped on the first model
+request with HTTP 429. Result: zero new leads, drafts or Notion syncs; no approval
+or direct dispatch. A read-only SQLite check verified one saved open research
+incident with HTTP status429. AI allowance USD 0.0064686 and two search credits
+remain reserved; actual provider charges were not verified. No retry/fallback.
+
+The HTTP wrapper drops response bodies, so rate throttling versus credit/spend/
+usage exhaustion cannot be established from this result. Authentication is now
+resolved; generation and research-to-Notion success remain unverified. No code
+changed for this run; the earlier 531-test release evidence is unchanged.
+
 ## December 3 v0.21 release checks
 
 - Full offline suite: **531 tests passed**, 19.502 seconds including the final
@@ -17,7 +135,8 @@
   timed out after the owner left Chrome idle. The fallback is not Chrome evidence.
 - Authorized read-only connections: Firecrawl account and Notion source passed;
   OpenAI returned HTTP 401, including after reported private key replacement.
-  No automatic London research run, paid generation or direct email dispatch ran.
+  At that pre-pilot check, no London research or paid generation had run. The
+  later attempted pilot is recorded above; no direct email dispatch ran.
 - Authorized Notion view changes were read back: primary fields reordered, Error
   empty added to All contacts and Approved & delivery, incomplete view renamed
   Needs research with filter preserved. No records were deleted.
